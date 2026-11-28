@@ -9,6 +9,7 @@ import BuildLog from "../components/BuildLog.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { getProjects } from "../lib/projects";
+import Motion from "../components/Motion.astro";
 import "../styles/route.css";
 
 const projects = await getProjects();
@@ -19,6 +20,7 @@ const projects = await getProjects();
 >
   <SiteHeader />
   <main id="main" class="wrap route">
+    <span class="request-dot" data-request-dot aria-hidden="true" hidden></span>
     <Hero />
     <section id="work" aria-labelledby="work-title">
       <div class="stop work-heading" data-stop="work">
@@ -34,4 +36,5 @@ const projects = await getProjects();
     <About />
     <Contact />
   </main>
+  <Motion />
 </BaseLayout>

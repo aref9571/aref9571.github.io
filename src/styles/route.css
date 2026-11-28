@@ -65,3 +65,34 @@
     --indent: 4rem;
   }
 }
+
+.request-dot {
+  position: absolute;
+  left: calc(var(--line-left) - 9px);
+  top: 4rem;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cobalt) 22%, transparent);
+  pointer-events: none;
+}
+
+.request-dot[hidden] {
+  display: none;
+}
+
+.node {
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.node.node--passed {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+.node.node--end.node--passed {
+  background: var(--moss);
+  border-color: var(--moss);
+}

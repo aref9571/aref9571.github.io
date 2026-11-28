@@ -3,6 +3,7 @@ import BaseLayout from "./BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SceneArt from "../components/SceneArt.astro";
 import DemoVideo from "../components/DemoVideo.astro";
+import Motion from "../components/Motion.astro";
 import { projectPath, type Project } from "../lib/projects";
 
 interface Props {
@@ -39,6 +40,7 @@ const { data } = project;
       <a class="next-project" href={projectPath(next)}>{next.data.title}</a>
     </nav>
   </main>
+  <Motion />
 </BaseLayout>
 <style>
   .case {

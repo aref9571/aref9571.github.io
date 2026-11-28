@@ -11,7 +11,7 @@ const projects = defineCollection({
     stack: z.array(z.string()).min(1),
     status: z.string(),
     tests: z.string(),
-    repo: z.string().url(),
+    repo: z.url(),
     scene: z.enum(["tracelite", "hookline", "jobtrackr", "waste", "insights", "maks"]),
     inProgress: z.boolean(),
     demo: z.string().optional(),

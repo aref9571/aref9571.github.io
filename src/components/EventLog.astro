@@ -45,7 +45,7 @@
       panel.hidden = !open;
     };
 
-    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !panel.hidden) {

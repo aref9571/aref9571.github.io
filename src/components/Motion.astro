@@ -1,0 +1,5 @@
+<script>
+  if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    import("../scenes/index").then((scenes) => scenes.start());
+  }
+</script>
