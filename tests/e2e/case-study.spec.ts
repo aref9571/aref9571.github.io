@@ -30,7 +30,7 @@ test("a missing demo shows a placeholder and loads no video", async ({ page }) =
   page.on("request", (request) => {
     if (/\.(mp4|webm)$/.test(request.url())) videoRequests.push(request.url());
   });
-  await page.goto("/work/tracelite/");
+  await page.goto("/work/jobtrackr/");
   await expect(page.locator("#demo")).toContainText("Demo coming soon");
   await expect(page.locator("#demo video")).toHaveCount(0);
   expect(videoRequests).toEqual([]);
