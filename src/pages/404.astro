@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found, Aref Hosseini" description="This page does not exist.">
+  <main id="main" class="wrap not-found">
+    <h1>404: no route for that request</h1>
+    <p>The page you asked for doesn't exist. <a href="/">Go back to the home page</a>.</p>
+  </main>
+</BaseLayout>
+<style>
+  .not-found {
+    padding-block: var(--space-7);
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

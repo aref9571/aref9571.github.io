@@ -1,0 +1,36 @@
+:root {
+  --paper: #e9ece6;
+  --paper-deep: #dde2da;
+  --ink: #18202b;
+  --cobalt: #2b55d9;
+  --amber: #8a5f00;
+  --amber-bright: #c98a00;
+  --moss: #2f7d4f;
+  --graphite: #4f5966;
+  --rule: #c3cac0;
+  --surface: #f4f6f2;
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --step--1: 0.889rem;
+  --step-0: 1.125rem;
+  --step-1: 1.35rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+  --step-4: clamp(3rem, 9vw, 7.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 5rem;
+  --space-7: 8rem;
+
+  --measure: 66ch;
+  --page: 72rem;
+  --radius: 10px;
+  --line-x: clamp(1.25rem, 6vw, 5rem);
+}
