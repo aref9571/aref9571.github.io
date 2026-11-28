@@ -8,9 +8,10 @@ test("the social preview image exists", async ({ page, request }) => {
   expect(response.status()).toBe(200);
 });
 
-test("the sitemap lists the home page and six case studies", async ({ request }) => {
+test("the sitemap lists every page", async ({ request }) => {
   const body = await (await request.get("/sitemap.xml")).text();
-  expect(body.match(/<loc>/g)).toHaveLength(7);
+  expect(body.match(/<loc>/g)).toHaveLength(11);
+  expect(body).toContain("https://aref9571.github.io/education/");
   expect(body).toContain("https://aref9571.github.io/work/maks/");
 });
 
@@ -25,6 +26,7 @@ test("the home page describes Aref as a Person", async ({ page }) => {
 test("the home page description doesn't promise demos before they exist", async ({ page }) => {
   await page.goto("/");
   const description = await page.locator('meta[name="description"]').getAttribute("content");
-  const demoPages = await page.locator("#work a", { hasText: "Watch demo" }).count();
+  await page.goto("/projects/");
+  const demoPages = await page.locator("main a", { hasText: "Watch demo" }).count();
   if (demoPages === 0) expect(description).not.toMatch(/demo/i);
 });

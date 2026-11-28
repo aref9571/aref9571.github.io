@@ -1,8 +1,7 @@
 ---
 import profile from "../data/profile.json";
 ---
-<section id="contact" class="stop chapter contact" data-stop="contact" aria-labelledby="contact-title">
-  <span class="node node--end" aria-hidden="true"></span>
+<section id="contact" class="contact" aria-labelledby="contact-title">
   <p class="contact__status" aria-hidden="true">200 OK</p>
   <h2 id="contact-title">Let's talk</h2>
   <p>I'm looking for a junior backend role. The quickest way to reach me is email.</p>
@@ -15,13 +14,17 @@ import profile from "../data/profile.json";
 </section>
 <style>
   .contact {
-    padding-bottom: var(--space-7);
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--rule);
   }
 
   .contact__status {
     font-family: var(--font-mono);
     color: var(--moss);
     font-size: var(--step-1);
+    font-weight: 700;
   }
 
   .contact__email {

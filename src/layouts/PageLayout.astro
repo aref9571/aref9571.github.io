@@ -1,0 +1,49 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  lead?: string;
+}
+
+const { title, heading, description, lead } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <slot name="head" slot="head" />
+  <SiteHeader />
+  <main id="main" class="wrap page">
+    <header class="page__header">
+      <h1>{heading}</h1>
+      {lead ? <p class="page__lead">{lead}</p> : null}
+    </header>
+    <slot />
+  </main>
+  <slot name="after" />
+</BaseLayout>
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .page__header {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .page__lead {
+    font-size: var(--step-1);
+    color: var(--graphite);
+  }
+</style>

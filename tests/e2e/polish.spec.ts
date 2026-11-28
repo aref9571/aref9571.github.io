@@ -43,12 +43,18 @@ test.describe("switching to reduced motion mid-visit", () => {
   test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: "no-preference" });
 
   test("finishes every scene and hides the moving dot", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/projects/");
     await expect(page.locator("[data-request-dot]")).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator("[data-request-dot]")).toBeHidden();
     const states = await page.locator("[data-scene-mount]").evaluateAll((mounts) => mounts.map((mount) => mount.getAttribute("data-scene-state")));
     expect(new Set(states)).toEqual(new Set(["final"]));
+  });
+
+  test("stops the 3D graph", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);
   });
 });
@@ -61,13 +67,13 @@ test("case study pages pass the accessibility scan", async ({ page }) => {
 });
 
 test("More on GitHub links are at least 44px tall", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/projects/");
   const heights = await page.locator(".more li a").evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
 });
 
 test("visit log adds new entries without rebuilding old ones", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/projects/");
   await page.getByRole("button", { name: /visit log/i }).click();
   await expect(page.locator("[data-event-list] li").first()).toBeAttached();
   await page.locator("[data-event-list] li").last().evaluate((item) => item.setAttribute("data-marked", ""));
@@ -77,7 +83,7 @@ test("visit log adds new entries without rebuilding old ones", async ({ page }) 
 });
 
 test("visit log records links opened with the keyboard", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/projects/");
   await page.evaluate(() => window.addEventListener("click", (event) => event.preventDefault(), true));
   await page.locator('[data-stop="hookline"] a.case-link').focus();
   await page.keyboard.press("Enter");

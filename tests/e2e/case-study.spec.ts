@@ -13,7 +13,7 @@ for (const [index, project] of projects.entries()) {
   test(`${project.slug} case study has title, back link and next link`, async ({ page }) => {
     await page.goto(`/work/${project.slug}/`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.title);
-    await expect(page.locator('a[href="/#work"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/projects/"]').first()).toBeVisible();
     const next = projects[(index + 1) % projects.length];
     await expect(page.locator(`a.next-project[href="/work/${next.slug}/"]`)).toBeVisible();
   });

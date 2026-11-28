@@ -2,10 +2,7 @@
 import education from "../data/education.json";
 import certificates from "../data/certificates.json";
 ---
-<section id="build-log" class="stop chapter" data-stop="build-log" aria-labelledby="build-log-title">
-  <span class="node" aria-hidden="true"></span>
-  <h2 id="build-log-title">Education</h2>
-  <p class="lead">Grades as they are on my transcripts, plus the courses I'd point an interviewer to.</p>
+<div class="education">
   <div class="degrees">
     {education.degrees.map((degree) => (
       <article class="degree">
@@ -39,10 +36,11 @@ import certificates from "../data/certificates.json";
     <p>{education.thesis.title}.</p>
     <p class="quiet">{education.thesis.status}. Built on <a href={`/work/${education.thesis.project}/`}>Maks wallet</a>.</p>
   </div>
-</section>
+</div>
 <style>
-  .lead {
-    color: var(--graphite);
+  .education {
+    display: grid;
+    gap: var(--space-5);
   }
 
   .degrees {

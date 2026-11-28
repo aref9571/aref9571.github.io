@@ -1,10 +1,7 @@
 ---
 import profile from "../data/profile.json";
 ---
-<section id="about" class="stop chapter" data-stop="about" aria-labelledby="about-title">
-  <span class="node" aria-hidden="true"></span>
-  <h2 id="about-title">About</h2>
-  <div class="about">
+<div class="about">
     <div class="about__text">
       {profile.about.map((paragraph) => <p>{paragraph}</p>)}
       <ul class="languages">
@@ -17,7 +14,6 @@ import profile from "../data/profile.json";
       </div>
     </div>
   </div>
-</section>
 <style>
   .about {
     display: grid;

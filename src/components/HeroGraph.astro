@@ -3,7 +3,7 @@ import { graphDescription } from "../hero/graphData";
 ---
 <figure class="hero-graph" data-hero-graph>
   <img src="/hero-graph.svg" alt={graphDescription} width="500" height="420" decoding="async" />
-  <figcaption>Drag to turn it. Click a project to jump to it.</figcaption>
+  <figcaption>Drag to turn it. Click a project to open it.</figcaption>
 </figure>
 <script>
   const container = document.querySelector<HTMLElement>("[data-hero-graph]");
@@ -47,7 +47,7 @@ import { graphDescription } from "../hero/graphData";
     display: grid;
     gap: var(--space-1);
     width: 100%;
-    max-width: 34rem;
+    max-width: 30rem;
     margin-inline: auto;
     aspect-ratio: 500 / 420;
   }
@@ -95,7 +95,7 @@ import { graphDescription } from "../hero/graphData";
   .hero-graph :global(.graph-label) {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 0.75rem;
     border-radius: 999px;
     background: var(--surface);

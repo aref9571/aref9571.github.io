@@ -14,14 +14,14 @@ test("visit log opens with Enter and closes with Escape", async ({ page }) => {
 });
 
 test("scrolling to a project records a section.viewed event", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/projects/");
   await page.locator('[data-stop="hookline"]').scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: /visit log/i }).click();
   await expect(page.locator("#event-log-panel")).toContainText("section.viewed hookline");
 });
 
-test("opening a case study from the home page records project.opened", async ({ page }) => {
-  await page.goto("/");
+test("opening a case study from the projects page records project.opened", async ({ page }) => {
+  await page.goto("/projects/");
   await page.getByRole("button", { name: /visit log/i }).click();
   await page.evaluate(() => window.addEventListener("click", (event) => event.preventDefault(), true));
   await page.locator('[data-stop="tracelite"] a.case-link').click();

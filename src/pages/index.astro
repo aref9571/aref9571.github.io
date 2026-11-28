@@ -3,18 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
 import HeroGraph from "../components/HeroGraph.astro";
-import ProjectStop from "../components/ProjectStop.astro";
-import MoreOnGitHub from "../components/MoreOnGitHub.astro";
-import Experience from "../components/Experience.astro";
-import BuildLog from "../components/BuildLog.astro";
-import About from "../components/About.astro";
-import Contact from "../components/Contact.astro";
-import { getProjects } from "../lib/projects";
-import Motion from "../components/Motion.astro";
+import SectionTiles from "../components/SectionTiles.astro";
 import profile from "../data/profile.json";
-import "../styles/route.css";
 
-const projects = await getProjects();
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -34,22 +25,13 @@ const person = {
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <SiteHeader />
-  <main id="main" class="wrap route">
-    <span class="request-dot" data-request-dot aria-hidden="true" hidden></span>
+  <main id="main" class="wrap home">
     <Hero><HeroGraph /></Hero>
-    <section id="work" aria-labelledby="work-title">
-      <div class="stop work-heading" data-stop="work">
-        <span class="node" aria-hidden="true"></span>
-        <h2 id="work-title">Work</h2>
-        <p>Six backend projects. Each one has a case study and its own tests in CI.</p>
-      </div>
-      {projects.map((project) => <ProjectStop project={project} />)}
-      <div class="stop"><MoreOnGitHub /></div>
-    </section>
-    <Experience />
-    <BuildLog />
-    <About />
-    <Contact />
+    <SectionTiles />
   </main>
-  <Motion />
 </BaseLayout>
+<style>
+  .home {
+    padding-bottom: var(--space-6);
+  }
+</style>

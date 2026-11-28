@@ -24,12 +24,12 @@ test.describe("desktop with motion", () => {
     expect(still?.width ?? 0).toBeLessThanOrEqual(1);
   });
 
-  test("clicking a project in the graph scrolls to that project", async ({ page }) => {
+  test("clicking a project in the graph opens its case study", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await page.locator("[data-hero-graph]").hover({ position: { x: 8, y: 8 } });
     await page.locator("[data-hero-graph] a.graph-label", { hasText: "HookLine" }).click();
-    await expect(page.locator("#project-hookline")).toBeInViewport();
+    await expect(page).toHaveURL(/\/work\/hookline\/$/);
   });
 });
 

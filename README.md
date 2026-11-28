@@ -1,6 +1,6 @@
 # aref9571.github.io
 
-My portfolio site. Scrolling down the home page sends a "request" along a line, and each project is a stop on the way. The page opens with a 3D graph of my projects and the technology they share.
+My portfolio site. The home page opens with a 3D graph of my projects and the technology they share, then links to each section. On the Projects page, scrolling sends a "request" along a line, and each project is a stop on the way.
 
 Live at https://aref9571.github.io once GitHub Pages is switched on (see Deploy).
 

@@ -1,0 +1,150 @@
+---
+import experience from "../data/experience.json";
+import education from "../data/education.json";
+import profile from "../data/profile.json";
+import { getProjects } from "../lib/projects";
+
+const projects = await getProjects();
+const latestJob = experience.at(0);
+const degree = education.degrees.at(0);
+
+const tiles = [
+  {
+    href: "/projects/",
+    title: "Projects",
+    fact: `${projects.length} backend projects`,
+    text: projects.map((project) => project.data.title).join(", "),
+    main: true,
+  },
+  {
+    href: "/experience/",
+    title: "Experience",
+    fact: `${experience.length} roles`,
+    text: latestJob ? `Latest: ${latestJob.role}, ${latestJob.dates}` : "",
+  },
+  {
+    href: "/education/",
+    title: "Education",
+    fact: degree?.grade ?? "",
+    text: "BSc Computer Science, Erasmus+ at the University of Oulu, six certificates",
+  },
+  {
+    href: "/about/",
+    title: "About",
+    fact: profile.location,
+    text: "Who I am, what I like building, skills and languages",
+  },
+  {
+    href: "/about/#contact",
+    title: "Contact",
+    fact: "Email is quickest",
+    text: profile.email,
+  },
+];
+---
+<nav class="tiles" aria-label="Sections">
+  <ul>
+    {tiles.map((tile) => (
+      <li class:list={["tile", { "tile--main": tile.main }]}>
+        <a href={tile.href}>
+          <span class="tile__title">{tile.title}</span>
+          <span class="tile__fact">{tile.fact}</span>
+          <span class="tile__text">{tile.text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .tiles ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile a {
+    display: grid;
+    gap: 0.35rem;
+    height: 100%;
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+  }
+
+  .tile a:hover {
+    border-color: var(--cobalt);
+    transform: translateY(-2px);
+  }
+
+  .tile--main a {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+
+  .tile--main a:hover {
+    border-color: var(--cobalt);
+  }
+
+  .tile__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .tile__fact {
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+
+  .tile--main .tile__fact {
+    color: var(--paper-deep);
+  }
+
+  .tile__text {
+    font-size: var(--step--1);
+    color: var(--graphite);
+    overflow-wrap: anywhere;
+  }
+
+  .tile--main .tile__text {
+    color: var(--paper-deep);
+  }
+
+  @media (min-width: 40rem) {
+    .tiles ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile--main {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .tiles ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tile--main {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .tile--main a {
+      align-content: end;
+    }
+
+    .tile--main .tile__title {
+      font-size: var(--step-3);
+    }
+  }
+</style>

@@ -1,10 +1,12 @@
 ---
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/experience/", label: "Experience" },
+  { href: "/education/", label: "Education" },
+  { href: "/about/", label: "About" },
   { href: "/cv.pdf", label: "CV" },
-  { href: "/#contact", label: "Contact" },
 ];
+const current = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -12,7 +14,9 @@ const links = [
     <nav aria-label="Main">
       <ul>
         {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
+          <li>
+            <a href={link.href} aria-current={current === link.href ? "page" : undefined}>{link.label}</a>
+          </li>
         ))}
       </ul>
     </nav>
@@ -30,9 +34,10 @@ const links = [
 
   .site-header__inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2);
+    gap: 0 var(--space-2);
     min-height: 3.5rem;
   }
 
@@ -45,7 +50,9 @@ const links = [
 
   ul {
     display: flex;
-    gap: var(--space-1);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -55,23 +62,35 @@ const links = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: 0.6rem;
+    padding-inline: 0.55rem;
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
+    border-bottom: 2px solid transparent;
   }
 
   nav a:hover {
     color: var(--cobalt);
   }
 
-  @media (max-width: 30rem) {
+  nav a[aria-current="page"] {
+    color: var(--cobalt);
+    border-bottom-color: var(--cobalt);
+  }
+
+  @media (max-width: 40rem) {
+    .site-header__inner {
+      justify-content: center;
+      padding-block: 0.25rem;
+    }
+
     .site-header__name {
       display: none;
     }
 
-    .site-header__inner {
-      justify-content: center;
+    nav a {
+      padding-inline: 0.4rem;
+      font-size: var(--step--1);
     }
   }
 </style>

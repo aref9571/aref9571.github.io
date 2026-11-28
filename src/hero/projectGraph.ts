@@ -29,7 +29,7 @@ function createLabel(id: string, text: string, isProject: boolean): HTMLElement 
   }
   const link = document.createElement("a");
   link.className = "graph-label";
-  link.href = `#project-${id}`;
+  link.href = `/work/${id}/`;
   link.textContent = text;
   link.addEventListener("pointerdown", (event) => event.stopPropagation());
   return link;

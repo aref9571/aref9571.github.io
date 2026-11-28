@@ -1,10 +1,7 @@
 ---
 import experience from "../data/experience.json";
 ---
-<section id="experience" class="stop chapter" data-stop="experience" aria-labelledby="experience-title">
-  <span class="node" aria-hidden="true"></span>
-  <h2 id="experience-title">Experience</h2>
-  <ol class="jobs">
+<ol class="jobs">
     {experience.map((job) => (
       <li>
         <div class="jobs__head">
@@ -18,14 +15,18 @@ import experience from "../data/experience.json";
       </li>
     ))}
   </ol>
-</section>
 <style>
   .jobs {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .jobs > li + li {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--rule);
   }
 
   .jobs > li {

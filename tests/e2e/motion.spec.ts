@@ -4,7 +4,7 @@ test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("every scene shows its final state and nothing is animated", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/projects/");
     await page.waitForLoadState("networkidle");
     const states = await page.locator("[data-scene-mount]").evaluateAll((mounts) =>
       mounts.map((mount) => mount.getAttribute("data-scene-state")),
@@ -20,7 +20,7 @@ test.describe("reduced motion", () => {
     page.on("request", (request) => {
       if (request.resourceType() === "script") scripts.push(request.url());
     });
-    await page.goto("/");
+    await page.goto("/projects/");
     await page.waitForLoadState("networkidle");
     const bodies = await Promise.all(
       scripts.map((url) => page.request.get(url).then((response) => response.text())),
@@ -33,7 +33,7 @@ test.describe("full motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("scenes wait below the fold and play when scrolled into view", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/projects/");
     const hookline = page.locator('[data-scene="hookline"]').first();
     await expect(hookline).toHaveAttribute("data-scene-state", "ready");
     await hookline.scrollIntoViewIfNeeded();
@@ -42,7 +42,7 @@ test.describe("full motion", () => {
   });
 
   test("the request dot is shown on the line", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/projects/");
     await expect(page.locator("[data-request-dot]")).toBeVisible();
   });
 });

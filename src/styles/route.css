@@ -8,8 +8,8 @@
   content: "";
   position: absolute;
   left: var(--line-left);
-  top: 4rem;
-  bottom: 10rem;
+  top: 0;
+  bottom: 6rem;
   width: 2px;
   background: var(--ink);
 }
@@ -19,17 +19,6 @@
   position: relative;
   padding-left: var(--indent);
   padding-top: var(--pad);
-}
-
-.chapter {
-  --pad: var(--space-6);
-  display: grid;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-}
-
-.hero.stop {
-  --pad: var(--space-5);
 }
 
 .node {
@@ -43,22 +32,6 @@
   border: 2px solid var(--ink);
 }
 
-.node--end {
-  background: var(--moss);
-  border-color: var(--moss);
-}
-
-.work-heading {
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-3);
-  display: grid;
-  gap: var(--space-1);
-}
-
-.work-heading p {
-  color: var(--graphite);
-}
-
 @media (min-width: 48rem) {
   .route {
     --line-left: 1rem;
@@ -69,7 +42,7 @@
 .request-dot {
   position: absolute;
   left: calc(var(--line-left) - 9px);
-  top: 4rem;
+  top: 0;
   z-index: 2;
   width: 20px;
   height: 20px;
@@ -90,9 +63,4 @@
 .node.node--passed {
   background: var(--cobalt);
   border-color: var(--cobalt);
-}
-
-.node.node--end.node--passed {
-  background: var(--moss);
-  border-color: var(--moss);
 }

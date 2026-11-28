@@ -1,0 +1,23 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import ProjectStop from "../components/ProjectStop.astro";
+import MoreOnGitHub from "../components/MoreOnGitHub.astro";
+import Motion from "../components/Motion.astro";
+import { getProjects } from "../lib/projects";
+import "../styles/route.css";
+
+const projects = await getProjects();
+---
+<PageLayout
+  title="Projects, Aref Hosseini"
+  heading="Projects"
+  description="Six backend projects by Aref Hosseini: TraceLite, HookLine, JobTrackr API, Waste Sorting Vision, TraceLite Insights and Maks wallet."
+  lead="Six backend projects. Scroll down and follow the request through each one. Every project has a case study and its own tests in CI."
+>
+  <div class="route">
+    <span class="request-dot" data-request-dot aria-hidden="true" hidden></span>
+    {projects.map((project) => <ProjectStop project={project} />)}
+    <div class="stop"><MoreOnGitHub /></div>
+  </div>
+  <Motion slot="after" />
+</PageLayout>
