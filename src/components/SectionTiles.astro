@@ -7,7 +7,6 @@ import { getProjects } from "../lib/projects";
 
 const projects = (await getProjects()).map((project) => ({
   title: project.data.title,
-  language: (project.data.stack.at(0) ?? "").replace(/\s[\d.]+$/, ""),
   inProgress: project.data.inProgress,
 }));
 
@@ -46,7 +45,6 @@ const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${s
             <li>
               <span class:list={["dot", { "dot--wip": project.inProgress }]} aria-hidden="true"></span>
               <span class="preview-projects__name">{project.title}</span>
-              <span class="preview-projects__lang">{project.language}</span>
             </li>
           ))}
         </ul>
@@ -81,15 +79,18 @@ const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${s
         <span class="tile__fact">BSc Computer Science</span>
       </span>
       <div class="tile__preview">
-        <div class="preview-grades">
+        <ul class="preview-grades">
           {grades.map((grade) => (
-            <div>
+            <li>
+              <span class="preview-grades__school">{grade.school} average</span>
               <span class="preview-grades__value">{grade.value}</span>
-              <span class="preview-grades__school">{grade.school}</span>
-            </div>
+            </li>
           ))}
-        </div>
-        <span class="preview-grades__extra">{certificates.length} certificates, full grade list inside</span>
+          <li>
+            <span class="preview-grades__school">Certificates</span>
+            <span class="preview-grades__value">{certificates.length}</span>
+          </li>
+        </ul>
       </div>
       <span class="tile__text">Degrees, every grade from both transcripts, and my thesis.</span>
     </a>
@@ -189,7 +190,7 @@ const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${s
 
   .preview-projects li {
     display: grid;
-    grid-template-columns: 0.6rem minmax(0, 1fr) auto;
+    grid-template-columns: 0.6rem minmax(0, 1fr);
     gap: 0.5rem;
     align-items: center;
   }
@@ -210,11 +211,6 @@ const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${s
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .preview-projects__lang {
-    color: var(--graphite);
-    font-size: 0.78rem;
   }
 
   .preview-timeline {
@@ -270,26 +266,34 @@ const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${s
 
   .preview-grades {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .preview-grades div {
-    display: grid;
+  .preview-grades li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1);
+    padding-block: 0.65rem;
+  }
+
+  .preview-grades li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .preview-grades__school {
+    font-size: 0.85rem;
+    color: var(--graphite);
   }
 
   .preview-grades__value {
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 800;
-    line-height: 1.1;
+    font-size: 1.1rem;
+    font-weight: 700;
     white-space: nowrap;
-  }
-
-  .preview-grades__school,
-  .preview-grades__extra {
-    font-size: 0.8rem;
-    color: var(--graphite);
+    font-variant-numeric: tabular-nums;
   }
 
   .preview-route {
