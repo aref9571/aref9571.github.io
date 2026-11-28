@@ -33,14 +33,6 @@ test.describe("live 3D graph", () => {
     expect(await seriousViolations(page)).toEqual([]);
   });
 
-  test("stops and falls back to the still image when the window gets narrow", async ({ page }) => {
-    await page.goto("/");
-    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
-    await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
-    await page.setViewportSize({ width: 800, height: 800 });
-    await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);
-    await expect(page.locator("[data-hero-graph] img")).toBeVisible();
-  });
 });
 
 test.describe("switching to reduced motion mid-visit", () => {
@@ -77,24 +69,7 @@ test("More on GitHub links are at least 44px tall", async ({ page }) => {
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
 });
 
-test("visit log adds new entries without rebuilding old ones", async ({ page }) => {
-  await page.goto("/projects/");
-  await page.getByRole("button", { name: /visit log/i }).click();
-  await expect(page.locator("[data-event-list] li").first()).toBeAttached();
-  await page.locator("[data-event-list] li").last().evaluate((item) => item.setAttribute("data-marked", ""));
-  await page.locator('[data-stop="maks"]').scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-event-list] li")).not.toHaveCount(1);
-  await expect(page.locator("[data-event-list] li[data-marked]")).toHaveCount(1);
-});
 
-test("visit log records links opened with the keyboard", async ({ page }) => {
-  await page.goto("/projects/");
-  await page.evaluate(() => window.addEventListener("click", (event) => event.preventDefault(), true));
-  await page.locator('[data-stop="hookline"] a.case-link').focus();
-  await page.keyboard.press("Enter");
-  await page.getByRole("button", { name: /visit log/i }).click();
-  await expect(page.locator("#event-log-panel")).toContainText("project.opened hookline");
-});
 
 test.describe("small phone", () => {
   test.use({ viewport: { width: 320, height: 640 } });

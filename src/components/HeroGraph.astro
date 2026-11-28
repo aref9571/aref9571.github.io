@@ -1,24 +1,30 @@
 ---
-import { heroDescription } from "../hero/rackData";
+import { heroDescription, racks } from "../hero/rackData";
 ---
 <figure class="hero-graph" data-hero-graph>
-  <img src="/hero-datacenter.webp" alt={heroDescription} width="960" height="800" decoding="async" />
-  <figcaption>Hover a rack to pull it out. Click it to open the project.</figcaption>
+  <div class="hero-graph__stage">
+    <img src="/hero-datacenter.webp" alt={heroDescription} width="960" height="800" loading="lazy" decoding="async" />
+  </div>
+  <figcaption>Hover or tap a rack to open its project. Drag sideways to turn the room.</figcaption>
+  <ul class="map-links" aria-label="Projects in the picture">
+    {racks.map((rack) => <li><a href={`/work/${rack.slug}/`}>{rack.label}</a></li>)}
+  </ul>
 </figure>
 <script>
   const container = document.querySelector<HTMLElement>("[data-hero-graph]");
-  const query = window.matchMedia("(min-width: 60rem) and (prefers-reduced-motion: no-preference)");
+  const stage = container?.querySelector<HTMLElement>(".hero-graph__stage");
+  const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
   let stop: (() => void) | undefined;
   let starting = false;
 
   const start = () => {
-    if (!container || stop || starting) return;
+    if (!container || !stage || stop || starting) return;
     starting = true;
     import("../hero/dataCenter")
       .then(({ startDataCenter }) => {
         starting = false;
         if (!query.matches) return;
-        stop = startDataCenter(container);
+        stop = startDataCenter(stage);
         container.classList.add("is-live");
       })
       .catch(() => {
@@ -49,13 +55,18 @@ import { heroDescription } from "../hero/rackData";
 </script>
 <style>
   .hero-graph {
-    position: relative;
     margin: 0;
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-2);
     width: 100%;
     max-width: 36rem;
     margin-inline: auto;
+  }
+
+  .hero-graph__stage {
+    position: relative;
+    width: 100%;
+    margin-top: var(--space-3);
     aspect-ratio: 6 / 5;
   }
 
@@ -81,8 +92,32 @@ import { heroDescription } from "../hero/rackData";
 
   .hero-graph.is-live figcaption {
     display: block;
-    position: absolute;
-    inset: auto 0 0;
+  }
+
+  .map-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .hero-graph.is-live .map-links {
+    display: none;
   }
 
   .hero-graph :global(canvas) {
@@ -114,6 +149,12 @@ import { heroDescription } from "../hero/rackData";
     white-space: nowrap;
   }
 
+  .hero-graph :global(.is-compact .graph-label) {
+    min-height: 44px;
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+  }
+
   .hero-graph :global(.graph-label:hover) {
     border-color: var(--cobalt);
     color: var(--cobalt);
@@ -125,9 +166,4 @@ import { heroDescription } from "../hero/rackData";
     white-space: nowrap;
   }
 
-  @media (max-width: 59.99rem) {
-    .hero-graph {
-      max-width: 22rem;
-    }
-  }
 </style>

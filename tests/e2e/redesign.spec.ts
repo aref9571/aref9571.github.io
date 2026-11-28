@@ -121,9 +121,9 @@ test.describe("data center hero", () => {
     await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     const label = page.locator("[data-hero-graph] a.graph-label", { hasText: "HookLine" });
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
-    await page.locator("[data-hero-graph]").hover({ position: { x: 8, y: 8 } });
+    await page.locator("[data-hero-graph] .hero-graph__stage").hover({ position: { x: 8, y: 8 } });
     await label.hover();
-    await expect(page.locator("[data-hero-graph]")).toHaveAttribute("data-active-rack", "hookline");
+    await expect(page.locator("[data-hero-graph] .hero-graph__stage")).toHaveAttribute("data-active-rack", "hookline");
     await label.click();
     await expect(page).toHaveURL(/\/work\/hookline\/$/);
   });

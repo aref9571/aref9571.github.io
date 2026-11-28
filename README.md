@@ -12,7 +12,7 @@ Live at https://aref9571.github.io once GitHub Pages is switched on (see Deploy)
 - Vitest for unit tests, Playwright and axe for browser and accessibility tests
 - GitHub Actions builds, tests and deploys to GitHub Pages
 
-The site is static. All text and links are plain HTML, so it works with JavaScript turned off. The animations and the 3D graph load afterwards, and only when they make sense: the 3D graph only on screens at least 960 px wide, and nothing moves if the visitor's system asks for reduced motion. Those visitors get `public/hero-datacenter.webp`, a still picture of the same scene.
+The site is static. All text and links are plain HTML, so it works with JavaScript turned off. The animations and the 3D graph load afterwards, and only when they make sense: the 3D data center starts only when you scroll to it, and nothing moves if the visitor's system asks for reduced motion. Those visitors get `public/hero-datacenter.webp`, a still picture of the same scene.
 
 ## Run it locally
 
@@ -80,4 +80,4 @@ One-time setup: in the repository on GitHub, open Settings, then Pages, and set 
 
 ## Privacy
 
-The site shows my email but not my phone number or address. The visit log in the corner only keeps the events of the current tab in memory and never sends them anywhere. There's no analytics.
+The site shows my email but not my phone number or address. There's no analytics and no tracking.

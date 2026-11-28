@@ -73,6 +73,8 @@ export function startDataCenter(container: HTMLElement): () => void {
     return item;
   };
 
+  const compact = container.clientWidth < 520;
+  container.classList.toggle("is-compact", compact);
   const scene = new Scene();
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 6.2, 12.8);
@@ -102,7 +104,8 @@ export function startDataCenter(container: HTMLElement): () => void {
   scene.add(world);
 
   let active: string | undefined;
-  let paused = false;
+  const touchScreen = window.matchMedia("(pointer: coarse)").matches;
+  let paused = touchScreen;
   const setActive = (slug: string | undefined) => {
     active = slug;
     if (slug) container.dataset.activeRack = slug;
@@ -163,7 +166,8 @@ export function startDataCenter(container: HTMLElement): () => void {
     }
 
     const label = new CSS2DObject(createLabel(rack.slug, rack.label, (slug) => setActive(slug)));
-    label.position.set(0, rackIndex % 2 === 0 ? 2.5 : 3.2, 0);
+    const labelHeights = compact ? [2.4, 4.3] : [2.5, 3.2];
+    label.position.set(0, labelHeights.at(rackIndex % 2) ?? 2.5, 0);
     body.add(label);
 
     const end = group.position.clone().add(new Vector3(0, 0.08, 0));
@@ -222,7 +226,7 @@ export function startDataCenter(container: HTMLElement): () => void {
     paused = true;
   };
   const onLeave = () => {
-    paused = container.contains(document.activeElement);
+    paused = touchScreen || container.contains(document.activeElement);
     setActive(undefined);
   };
 
@@ -306,6 +310,7 @@ export function startDataCenter(container: HTMLElement): () => void {
     renderer.dispose();
     renderer.domElement.remove();
     labels.domElement.remove();
+    container.classList.remove("is-compact");
     setActive(undefined);
   };
 }
