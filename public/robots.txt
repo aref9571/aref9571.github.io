@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aref9571.github.io/sitemap.xml

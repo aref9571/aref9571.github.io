@@ -11,14 +11,28 @@ import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { getProjects } from "../lib/projects";
 import Motion from "../components/Motion.astro";
+import profile from "../data/profile.json";
 import "../styles/route.css";
 
 const projects = await getProjects();
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: "Backend developer",
+  email: `mailto:${profile.email}`,
+  url: "https://aref9571.github.io/",
+  address: { "@type": "PostalAddress", addressLocality: "Ventspils", addressCountry: "LV" },
+  alumniOf: ["Ventspils University of Applied Sciences", "University of Oulu"],
+  knowsLanguage: profile.languages.map((language) => language.name),
+  sameAs: [profile.github, profile.linkedin],
+};
 ---
 <BaseLayout
   title="Aref Hosseini, backend developer (Java and Python)"
   description="Backend developer in Ventspils, Latvia, graduating June 2027. Six projects with demos: error monitoring, webhook delivery, a job tracking API, an image classifier, spike detection and a wallet backend."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <SiteHeader />
   <main id="main" class="wrap route">
     <span class="request-dot" data-request-dot aria-hidden="true" hidden></span>
