@@ -1,0 +1,27 @@
+{
+  "name": "Aref Hosseini",
+  "role": "Backend developer. Java and Python.",
+  "location": "Ventspils, Latvia",
+  "graduation": "Graduating June 2027",
+  "availability": "Available part-time (20 h a week) now, full-time from July 2027.",
+  "email": "aref.hosseini.9571@gmail.com",
+  "github": "https://github.com/aref9571",
+  "linkedin": "https://www.linkedin.com/in/aref-hosseini-6a7b52302",
+  "cv": "/cv.pdf",
+  "languages": [
+    { "name": "Persian", "level": "native" },
+    { "name": "English", "level": "professional working proficiency" }
+  ],
+  "about": [
+    "I'm a final-year Computer Science student at Ventspils University of Applied Sciences in Latvia. I spent a year on Erasmus at the University of Oulu in Finland, and a summer as a software trainee at Istanbul Arel University.",
+    "I like the part of software most people never see: the API that has to say no to a bad request, the queue that has to survive a crash, the migration that has to run twice without breaking anything. Most of my projects are about that, and all of them have tests that run in CI.",
+    "My bachelor thesis tests the Transactional Outbox pattern in a wallet backend I'm building, Maks. I'm looking for a junior backend role, mainly Java and Spring Boot, also Python."
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["Java", "Python", "SQL"] },
+    { "group": "Backend", "items": ["Spring Boot", "Spring Security", "Spring Data JPA", "FastAPI", "SQLAlchemy", "REST API design"] },
+    { "group": "Data", "items": ["PostgreSQL", "Flyway", "Alembic", "DuckDB"] },
+    { "group": "Testing", "items": ["JUnit 5", "Mockito", "AssertJ", "Testcontainers", "pytest"] },
+    { "group": "Tooling", "items": ["Docker", "Docker Compose", "GitHub Actions", "Maven", "Git", "Linux"] }
+  ]
+}

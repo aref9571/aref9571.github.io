@@ -1,0 +1,22 @@
+[
+  {
+    "role": "IT and Software Trainee",
+    "org": "Istanbul Arel University, Türkiye (Erasmus+ traineeship)",
+    "dates": "Jul 2026 to Aug 2026",
+    "points": [
+      "Built and maintained applications with Java, FastAPI and PostgreSQL.",
+      "Tested and debugged applications and fixed defects.",
+      "First hands-on work with AWS, JWT authentication and role-based access control."
+    ]
+  },
+  {
+    "role": "Backend Developer (part-time)",
+    "org": "Sama Tajhiz Vira, Tehran",
+    "dates": "Feb 2023 to May 2024",
+    "points": [
+      "Helped build REST APIs with FastAPI and PostgreSQL in a backend team.",
+      "Supported Docker-based deployment of services hosted on AWS.",
+      "Worked with Git and CI/CD in a shared codebase."
+    ]
+  }
+]

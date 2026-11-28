@@ -1,0 +1,30 @@
+{
+  "degrees": [
+    {
+      "title": "BSc Computer Science",
+      "school": "Ventspils University of Applied Sciences, Latvia",
+      "dates": "Sep 2024 to Jun 2027 (expected)",
+      "grade": "8.5 / 10 average",
+      "gradeNote": "over 14 graded courses"
+    },
+    {
+      "title": "Erasmus+ exchange, Information Processing Science",
+      "school": "University of Oulu, Finland",
+      "dates": "Aug 2025 to Jun 2026",
+      "grade": "4.42 / 5 average",
+      "gradeNote": "60 credits, top grade in 9 of 12 courses"
+    }
+  ],
+  "topCourses": [
+    { "name": "Operating Systems", "grade": "10 / 10", "school": "Ventspils" },
+    { "name": "Databases", "grade": "5 / 5", "school": "Oulu" },
+    { "name": "Programming 2", "grade": "5 / 5", "school": "Oulu" },
+    { "name": "Introduction to Software Engineering", "grade": "5 / 5", "school": "Oulu" },
+    { "name": "Discrete Mathematics", "grade": "9 / 10", "school": "Ventspils" }
+  ],
+  "thesis": {
+    "title": "Development and Experimental Evaluation of the Transactional Outbox Pattern for Reliable Event Delivery in a Digital Wallet Backend",
+    "status": "Topic approved November 2026, defence by June 2027",
+    "project": "maks"
+  }
+}
