@@ -7,6 +7,12 @@ status: In progress. Registration, JWT login and the current-user endpoint are d
 tests: 40 test methods, CI with format and coverage gates (80% lines, 70% branches)
 repo: https://github.com/aref9571/maks-wallet
 scene: maks
+steps:
+  - "A transfer opens one database transaction."
+  - "It writes two ledger entries, minus on one account and plus on the other, so they always sum to zero."
+  - "In the same transaction it writes a transfer.completed event to the outbox table."
+  - "A separate process publishes outbox events to Kafka. This part is planned and is the subject of my thesis."
+  - "If the app crashes halfway, nothing is half-done and the event can't get lost."
 inProgress: true
 ---
 

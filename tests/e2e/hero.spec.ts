@@ -40,7 +40,7 @@ test.describe("phone", () => {
     const scripts = collectScripts(page);
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await expect(page.locator("[data-hero-graph] img[alt^=\"Graph of Aref's projects\"]")).toBeAttached();
+    await expect(page.locator("[data-hero-graph] img[alt^=\"A small data center\"]")).toBeAttached();
     await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);
     expect(await threeWasLoaded(page, scripts)).toBe(false);
   });
@@ -53,7 +53,7 @@ test.describe("desktop with reduced motion", () => {
     const scripts = collectScripts(page);
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await expect(page.locator("[data-hero-graph] img[alt^=\"Graph of Aref's projects\"]")).toBeVisible();
+    await expect(page.locator("[data-hero-graph] img[alt^=\"A small data center\"]")).toBeVisible();
     await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);
     expect(await threeWasLoaded(page, scripts)).toBe(false);
   });

@@ -14,6 +14,7 @@ const tiles = [
     title: "Projects",
     fact: `${projects.length} backend projects`,
     text: projects.map((project) => project.data.title).join(", "),
+    image: "/tiles/projects.webp",
     main: true,
   },
   {
@@ -21,24 +22,21 @@ const tiles = [
     title: "Experience",
     fact: `${experience.length} roles`,
     text: latestJob ? `Latest: ${latestJob.role}, ${latestJob.dates}` : "",
+    image: "/tiles/experience.webp",
   },
   {
     href: "/education/",
     title: "Education",
     fact: degree?.grade ?? "",
-    text: "BSc Computer Science, Erasmus+ at the University of Oulu, six certificates",
+    text: "BSc Computer Science, Erasmus+ in Oulu, full grades and certificates",
+    image: "/tiles/education.webp",
   },
   {
     href: "/about/",
-    title: "About",
+    title: "About & contact",
     fact: profile.location,
-    text: "Who I am, what I like building, skills and languages",
-  },
-  {
-    href: "/about/#contact",
-    title: "Contact",
-    fact: "Email is quickest",
-    text: profile.email,
+    text: "My route so far, the skills I use, and how to reach me",
+    image: "/tiles/about.webp",
   },
 ];
 ---
@@ -47,9 +45,12 @@ const tiles = [
     {tiles.map((tile) => (
       <li class:list={["tile", { "tile--main": tile.main }]}>
         <a href={tile.href}>
-          <span class="tile__title">{tile.title}</span>
-          <span class="tile__fact">{tile.fact}</span>
-          <span class="tile__text">{tile.text}</span>
+          <img src={tile.image} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <span class="tile__body">
+            <span class="tile__title">{tile.title}</span>
+            <span class="tile__fact">{tile.fact}</span>
+            <span class="tile__text">{tile.text}</span>
+          </span>
         </a>
       </li>
     ))}
@@ -59,38 +60,50 @@ const tiles = [
   .tiles ul {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .tile a {
+    position: relative;
     display: grid;
-    gap: 0.35rem;
+    grid-template-rows: auto 1fr;
     height: 100%;
-    padding: var(--space-3);
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: calc(var(--radius) * 1.6);
     color: var(--ink);
     text-decoration: none;
-    transition: border-color 150ms ease-out, transform 150ms ease-out;
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out;
   }
 
   .tile a:hover {
     border-color: var(--cobalt);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--ink) 14%, transparent);
   }
 
-  .tile--main a {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--surface);
+  .tile img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 100%);
+    transition: transform 300ms ease-out;
   }
 
-  .tile--main a:hover {
-    border-color: var(--cobalt);
+  .tile a:hover img {
+    transform: scale(1.04);
+  }
+
+  .tile__body {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: var(--space-3);
   }
 
   .tile__title {
@@ -105,16 +118,22 @@ const tiles = [
     color: var(--cobalt);
   }
 
-  .tile--main .tile__fact {
-    color: var(--paper-deep);
-  }
-
   .tile__text {
     font-size: var(--step--1);
     color: var(--graphite);
-    overflow-wrap: anywhere;
   }
 
+  .tile--main a {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+
+  .tile--main img {
+    background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--cobalt) 35%, var(--ink)) 0%, var(--ink) 70%);
+  }
+
+  .tile--main .tile__fact,
   .tile--main .tile__text {
     color: var(--paper-deep);
   }
@@ -123,28 +142,24 @@ const tiles = [
     .tiles ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .tile--main {
-      grid-column: 1 / -1;
-    }
   }
 
   @media (min-width: 60rem) {
-    .tiles ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .tile a {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-items: center;
     }
 
-    .tile--main {
-      grid-column: span 2;
-      grid-row: span 2;
+    .tile img {
+      height: 100%;
     }
+  }
 
-    .tile--main a {
-      align-content: end;
-    }
-
-    .tile--main .tile__title {
-      font-size: var(--step-3);
+  @media (prefers-reduced-motion: reduce) {
+    .tile a:hover,
+    .tile a:hover img {
+      transform: none;
     }
   }
 </style>

@@ -7,6 +7,12 @@ status: In progress. Detectors and evaluation are done, related-issue analysis h
 tests: 448 tests passing with 100% coverage (run 28 Nov 2026)
 repo: https://github.com/aref9571/tracelite-insights
 scene: insights
+steps:
+  - "Error events are synced from TraceLite into a DuckDB store."
+  - "They become hourly error counts for each issue."
+  - "Three detectors compare every hour with what's expected: z-score, seasonal and isolation forest."
+  - "An hour far above the expected count plus its spread is flagged as a spike."
+  - "Each detector is scored against incidents the simulator labelled on purpose."
 inProgress: true
 ---
 

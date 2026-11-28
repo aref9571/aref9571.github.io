@@ -7,6 +7,12 @@ status: v0.1.0 released
 tests: 337 backend and 74 frontend tests passing at the last full run; the build fails under 90% line coverage
 repo: https://github.com/aref9571/tracelite
 scene: tracelite
+steps:
+  - "An app sends an error event with its API key to POST /api/v1/events."
+  - "TraceLite checks that the key belongs to that app, and that the event isn't from the future or older than 30 days."
+  - "It fingerprints the exception with SHA-256 over the type and the normalised stack frames, never the message."
+  - "One INSERT ... ON CONFLICT DO UPDATE creates the issue or bumps its count, safe under parallel requests."
+  - "The dashboard shows one issue per bug, with its count, event history and stack trace."
 inProgress: false
 ---
 

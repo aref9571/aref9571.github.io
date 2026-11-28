@@ -7,6 +7,12 @@ status: Feature complete, Docker image published to GHCR
 tests: 233 test methods across unit, controller, repository and full integration tests
 repo: https://github.com/aref9571/jobtrackr-api
 scene: jobtrackr
+steps:
+  - "A user logs in and gets a JWT. Its subject is used as the owner on every request."
+  - "A new application starts as Applied and writes the first row of its history."
+  - "Moving to Interviewing, then Offer, writes a history row in the same transaction."
+  - "An invalid move, such as Offer back to Applied, is rejected with 409 Conflict."
+  - "Another user's application returns 404, exactly like one that doesn't exist."
 inProgress: false
 ---
 

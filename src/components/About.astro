@@ -1,39 +1,115 @@
 ---
 import profile from "../data/profile.json";
+import RouteMap from "./RouteMap.astro";
+import SkillExplorer from "./SkillExplorer.astro";
+
+const [statement, ...paragraphs] = profile.about;
+const facts = [
+  { label: "Based in", value: profile.location },
+  { label: "Graduating", value: "June 2027" },
+  { label: "Available", value: "Part-time now, full-time from July 2027" },
+  { label: "Languages", value: profile.languages.map((language) => language.name).join(" and ") },
+];
 ---
 <div class="about">
-    <div class="about__text">
-      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
-      <ul class="languages">
-        {profile.languages.map((language) => <li>{language.name}, {language.level}</li>)}
-      </ul>
-      <div class="skills">
-        {profile.skills.map((group) => (
-          <p><strong>{group.group}:</strong> {group.items.join(", ")}</p>
-        ))}
-      </div>
-    </div>
-  </div>
+  <section class="about__intro" aria-label="Introduction">
+    <p class="about__statement">{statement}</p>
+    <dl class="about__facts">
+      {facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="about__section" aria-labelledby="route-title">
+    <h2 id="route-title">My route so far</h2>
+    <p class="about__hint">Four cities, from my first backend job to my final year. Pick one to see what I did there.</p>
+    <RouteMap />
+  </section>
+
+  <section class="about__section about__story" aria-labelledby="story-title">
+    <h2 id="story-title">How I work</h2>
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section class="about__section" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <p class="about__hint">Pick a skill to see which of my projects use it.</p>
+    <SkillExplorer />
+  </section>
+</div>
 <style>
   .about {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .about__intro {
     display: grid;
     gap: var(--space-4);
     align-items: start;
   }
 
-  .about__text {
+  .about__statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    max-width: 30ch;
+  }
+
+  .about__facts {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: calc(var(--radius) * 1.6);
+  }
+
+  .about__facts div {
+    display: grid;
+    gap: 0.1rem;
+    padding-block: var(--space-2);
+  }
+
+  .about__facts div + div {
+    border-top: 1px solid var(--rule);
+  }
+
+  .about__facts dt {
+    font-size: var(--step--1);
+    color: var(--graphite);
+  }
+
+  .about__facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .about__section {
     display: grid;
     gap: var(--space-2);
   }
 
-  .languages {
-    margin: 0;
-    padding-left: 1.2rem;
+  .about__hint {
+    color: var(--graphite);
   }
 
-  .skills {
-    display: grid;
-    gap: 0.3rem;
-    font-size: var(--step--1);
+  .about__story p {
+    font-size: var(--step-1);
+    max-width: 58ch;
+  }
+
+  @media (min-width: 60rem) {
+    .about__intro {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-6);
+    }
   }
 </style>

@@ -22,15 +22,23 @@ function mountScenes() {
     scenes.push(scene);
     element.dataset.sceneState = "ready";
 
-    if (element.closest(".route")) {
+    const stop = element.closest<HTMLElement>(".project-stop");
+    if (stop) {
+      const steps = [...stop.querySelectorAll<HTMLElement>(".scene-steps li")];
+      const showSteps = (progress: number) => {
+        const reached = progress <= 0 ? 0 : Math.min(steps.length, Math.floor(progress * steps.length) + 1);
+        steps.forEach((step, index) => step.toggleAttribute("data-active", index < reached));
+      };
+      showSteps(0);
       triggers.push(ScrollTrigger.create({
-        trigger: element,
-        start: "top 85%",
-        end: "center 45%",
+        trigger: stop,
+        start: "top 30%",
+        end: "bottom 70%",
         animation: scene.timeline(),
         scrub: 0.5,
         onUpdate: (self) => {
           element.dataset.sceneState = self.progress >= 1 ? "final" : self.progress > 0 ? "playing" : "ready";
+          showSteps(self.progress >= 0.98 ? 1 : self.progress);
         },
       }));
       return;
@@ -77,6 +85,7 @@ function startRequestLine() {
 export function start() {
   if (running) return;
   running = true;
+  document.documentElement.classList.add("motion");
   gsap.registerPlugin(ScrollTrigger);
   mountScenes();
   startRequestLine();
@@ -86,6 +95,8 @@ export function start() {
 export function stop() {
   if (!running) return;
   running = false;
+  document.documentElement.classList.remove("motion");
+  document.querySelectorAll(".scene-steps li").forEach((step) => step.setAttribute("data-active", ""));
   triggers.splice(0).forEach((trigger) => trigger.kill());
   scenes.splice(0).forEach((scene) => scene.destroy());
   document.querySelectorAll<HTMLElement>("[data-scene-mount]").forEach((element) => {

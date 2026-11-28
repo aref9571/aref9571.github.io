@@ -7,6 +7,13 @@ status: v1.0.0 released
 tests: 568 tests passing with 100% line coverage at the last full run
 repo: https://github.com/aref9571/HookLine
 scene: hookline
+steps:
+  - "A producer posts an event with an API key and an Idempotency-Key."
+  - "HookLine creates one delivery per subscribed endpoint, in the same transaction."
+  - "A worker claims due deliveries with SELECT ... FOR UPDATE SKIP LOCKED, so no two workers send the same one."
+  - "Attempt 1 gets a 503 and attempt 2 times out. Each retry waits longer: exponential backoff with jitter."
+  - "Attempt 3 gets a 200. Every request carries an HMAC-SHA256 signature the receiver can check."
+  - "After 8 failed attempts a delivery moves to dead-letter, where a user can retry it by hand."
 inProgress: false
 ---
 

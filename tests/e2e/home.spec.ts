@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const pages = ["/", "/projects/", "/experience/", "/education/", "/about/"];
-const tiles = ["/projects/", "/experience/", "/education/", "/about/", "/about/#contact"];
+const tiles = ["/projects/", "/experience/", "/education/", "/about/"];
 
 test("home page has one tile for each section", async ({ page }) => {
   await page.goto("/");

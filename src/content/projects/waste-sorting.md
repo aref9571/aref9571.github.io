@@ -7,6 +7,12 @@ status: v0.1.0 complete
 tests: 400 tests passing, 37 skipped without PyTorch (run 28 Nov 2026); serving code at 100% coverage
 repo: https://github.com/aref9571/Waste-Sorting-Vision
 scene: waste
+steps:
+  - "A photo is uploaded. Size, format and pixel count are checked before it is decoded."
+  - "NumPy preprocessing resizes and normalises it exactly like the PyTorch training transforms."
+  - "MobileNetV3 runs in ONNX Runtime, so the service image has no PyTorch at all."
+  - "The answer is a category, a confidence and the top three guesses."
+  - "Below a confidence of 0.41 the service says it's unsure instead of guessing."
 inProgress: false
 ---
 

@@ -13,7 +13,7 @@ test.describe("live 3D graph", () => {
     await page.goto("/");
     await expect(page.locator("[data-hero-graph] canvas")).toHaveAttribute("aria-hidden", "true");
     await expect(page.locator("[data-hero-graph] .graph-labels")).toHaveAttribute("role", "group");
-    await expect(page.getByRole("img", { name: /Graph of Aref's projects/ })).toBeAttached();
+    await expect(page.getByRole("img", { name: /A small data center/ })).toBeAttached();
   });
 
   test("labels are at least 44px tall and are not clipped", async ({ page }) => {

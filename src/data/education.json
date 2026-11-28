@@ -16,15 +16,191 @@
     }
   ],
   "topCourses": [
-    { "name": "Operating Systems", "grade": "10 / 10", "school": "Ventspils" },
-    { "name": "Databases", "grade": "5 / 5", "school": "Oulu" },
-    { "name": "Programming 2", "grade": "5 / 5", "school": "Oulu" },
-    { "name": "Introduction to Software Engineering", "grade": "5 / 5", "school": "Oulu" },
-    { "name": "Discrete Mathematics", "grade": "9 / 10", "school": "Ventspils" }
+    {
+      "name": "Operating Systems",
+      "grade": "10 / 10",
+      "school": "Ventspils"
+    },
+    {
+      "name": "Databases",
+      "grade": "5 / 5",
+      "school": "Oulu"
+    },
+    {
+      "name": "Programming 2",
+      "grade": "5 / 5",
+      "school": "Oulu"
+    },
+    {
+      "name": "Introduction to Software Engineering",
+      "grade": "5 / 5",
+      "school": "Oulu"
+    },
+    {
+      "name": "Discrete Mathematics",
+      "grade": "9 / 10",
+      "school": "Ventspils"
+    }
   ],
   "thesis": {
     "title": "Development and Experimental Evaluation of the Transactional Outbox Pattern for Reliable Event Delivery in a Digital Wallet Backend",
     "status": "Topic approved November 2026, defence by June 2027",
     "project": "maks"
-  }
+  },
+  "transcripts": [
+    {
+      "school": "Ventspils University of Applied Sciences",
+      "scale": "1 to 10 (10 = with distinction)",
+      "unit": "ECTS",
+      "courses": [
+        [
+          "Mathematical Logic",
+          3,
+          "10"
+        ],
+        [
+          "Linear Algebra and Analytical Geometry I",
+          3,
+          "9"
+        ],
+        [
+          "Linear Algebra and Analytical Geometry II",
+          3,
+          "7"
+        ],
+        [
+          "Mathematical Analysis I",
+          6,
+          "9"
+        ],
+        [
+          "Mathematical Analysis II",
+          3,
+          "9"
+        ],
+        [
+          "Discrete Mathematics",
+          3,
+          "9"
+        ],
+        [
+          "Theory of Algorithms",
+          3,
+          "7"
+        ],
+        [
+          "Basics of Computer Science",
+          6,
+          "7"
+        ],
+        [
+          "Programming",
+          6,
+          "8"
+        ],
+        [
+          "Fundamentals of the Latvian Language I",
+          3,
+          "Passed"
+        ],
+        [
+          "Fundamentals of the Latvian Language II",
+          3,
+          "Passed"
+        ],
+        [
+          "Foundations of Entrepreneurship",
+          3,
+          "7"
+        ],
+        [
+          "Physics I",
+          3,
+          "9"
+        ],
+        [
+          "Physics II",
+          3,
+          "9"
+        ],
+        [
+          "Computer Systems Hardware and Architecture",
+          3,
+          "9"
+        ],
+        [
+          "Operating Systems",
+          6,
+          "10"
+        ]
+      ]
+    },
+    {
+      "school": "University of Oulu (Erasmus+)",
+      "scale": "0 to 5 (5 = excellent)",
+      "unit": "credits",
+      "courses": [
+        [
+          "Databases",
+          5,
+          "5"
+        ],
+        [
+          "Introduction to Electronics",
+          5,
+          "5"
+        ],
+        [
+          "Introduction to Optimization",
+          5,
+          "3"
+        ],
+        [
+          "Devices and Data Networks",
+          5,
+          "5"
+        ],
+        [
+          "Introduction to Software Engineering",
+          5,
+          "5"
+        ],
+        [
+          "Fundamentals to Information Systems",
+          5,
+          "3"
+        ],
+        [
+          "Programming 2",
+          5,
+          "5"
+        ],
+        [
+          "Technology Innovation and Business",
+          5,
+          "5"
+        ],
+        [
+          "Probability and Mathematical Statistics",
+          5,
+          "2"
+        ],
+        [
+          "Introduction to Artificial Intelligence",
+          5,
+          "5"
+        ],
+        [
+          "Differential Equations",
+          5,
+          "5"
+        ],
+        [
+          "Information Systems Modelling, Design and Development",
+          5,
+          "5"
+        ]
+      ]
+    }
+  ]
 }

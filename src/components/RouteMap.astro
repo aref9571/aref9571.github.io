@@ -1,0 +1,262 @@
+---
+import profile from "../data/profile.json";
+
+const width = 600;
+const height = 420;
+const project = (lat: number, lon: number) => ({
+  x: Math.round(((lon - 12) / 50) * width),
+  y: Math.round(((70 - lat) / 40) * height),
+});
+const stops = profile.route.map((stop) => ({ ...stop, ...project(stop.lat, stop.lon) }));
+const arcs = stops.slice(1).map((stop, index) => {
+  const from = stops.at(index) ?? stop;
+  const midX = (from.x + stop.x) / 2;
+  const midY = (from.y + stop.y) / 2 - 40;
+  return `M${from.x} ${from.y} Q${midX} ${midY} ${stop.x} ${stop.y}`;
+});
+const dots = Array.from({ length: 15 * 11 }, (_, index) => ({ x: 20 + (index % 15) * 40, y: 20 + Math.floor(index / 15) * 40 }));
+const first = stops.at(0)?.id;
+---
+<div class="route-map" data-route-map>
+  <svg class="route-map__art" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    {dots.map((dot) => <circle class="route-map__dot" cx={dot.x} cy={dot.y} r="1.6" />)}
+    {arcs.map((d) => <path class="route-map__arc" d={d} />)}
+    {stops.map((stop, index) => (
+      <g class="route-map__marker" data-route-marker={stop.id} data-active={stop.id === first ? "" : undefined} transform={`translate(${stop.x} ${stop.y})`}>
+        <circle class="route-map__halo" r="18" />
+        <circle class="route-map__pin" r="8" />
+        <text class="route-map__number" y="4" text-anchor="middle">{index + 1}</text>
+        <text class="route-map__label" x="16" y="-14">{stop.place}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="route-map__details">
+    <div class="route-tabs" role="tablist" aria-label="Places">
+      {stops.map((stop, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`route-tab-${stop.id}`}
+          aria-controls={`route-panel-${stop.id}`}
+          aria-selected={stop.id === first ? "true" : "false"}
+          tabindex={stop.id === first ? 0 : -1}
+          data-route-tab={stop.id}
+        >
+          <span class="route-tabs__number">{index + 1}</span>
+          {stop.place}
+        </button>
+      ))}
+    </div>
+    <div class="route-panels">
+      {stops.map((stop) => (
+        <div class="route-panel" role="tabpanel" id={`route-panel-${stop.id}`} aria-labelledby={`route-tab-${stop.id}`} data-route-panel={stop.id}>
+          <p class="route-panel__where">{stop.place}, {stop.country} · {stop.dates}</p>
+          <h3>{stop.title}</h3>
+          <p>{stop.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  const map = document.querySelector<HTMLElement>("[data-route-map]");
+  if (map) {
+    const tabs = [...map.querySelectorAll<HTMLButtonElement>("[data-route-tab]")];
+    const panels = [...map.querySelectorAll<HTMLElement>("[data-route-panel]")];
+    const markers = [...map.querySelectorAll<SVGGElement>("[data-route-marker]")];
+
+    const select = (id: string, focus = false) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.routeTab === id;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.routePanel !== id;
+      });
+      markers.forEach((marker) => {
+        if (marker.dataset.routeMarker === id) marker.setAttribute("data-active", "");
+        else marker.removeAttribute("data-active");
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab.dataset.routeTab ?? ""));
+      tab.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        const next = tabs.at((index + step) % tabs.length);
+        if (next) select(next.dataset.routeTab ?? "", true);
+      });
+    });
+
+    markers.forEach((marker) => {
+      marker.addEventListener("click", () => select(marker.dataset.routeMarker ?? ""));
+    });
+
+    map.classList.add("is-interactive");
+    select(tabs.at(0)?.dataset.routeTab ?? "");
+  }
+</script>
+<style>
+  .route-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--ink);
+    color: var(--surface);
+    border-radius: calc(var(--radius) * 1.6);
+  }
+
+  .route-map__art {
+    width: 100%;
+    height: auto;
+  }
+
+  .route-map__dot {
+    fill: var(--graphite);
+  }
+
+  .route-map__arc {
+    fill: none;
+    stroke: var(--cobalt);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 6;
+  }
+
+  .route-map__halo {
+    fill: var(--cobalt);
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+
+  .route-map__pin {
+    fill: var(--surface);
+    stroke: var(--cobalt);
+    stroke-width: 3;
+  }
+
+  .route-map__number {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .route-map__label {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    fill: var(--surface);
+  }
+
+  .route-map.is-interactive .route-map__marker {
+    cursor: pointer;
+  }
+
+  .route-map__marker[data-active] .route-map__halo {
+    opacity: 0.35;
+    animation: pulse 1.8s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .route-map__marker[data-active] .route-map__pin {
+    fill: var(--amber-bright);
+    stroke: var(--surface);
+  }
+
+  @keyframes pulse {
+    from {
+      transform: scale(0.6);
+      opacity: 0.5;
+    }
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  .route-map__details {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .route-tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .route-map.is-interactive .route-tabs {
+    display: flex;
+  }
+
+  .route-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--graphite);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--surface);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .route-tabs button[aria-selected="true"] {
+    background: var(--surface);
+    border-color: var(--surface);
+    color: var(--ink);
+  }
+
+  .route-tabs__number {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: var(--surface);
+    font-size: 0.8rem;
+  }
+
+  .route-panels {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .route-panel {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .route-panel[hidden] {
+    display: none;
+  }
+
+  .route-panel__where {
+    color: var(--paper-deep);
+    font-size: var(--step--1);
+  }
+
+  .route-panel h3 {
+    font-size: var(--step-2);
+  }
+
+  @media (min-width: 60rem) {
+    .route-map {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-5);
+      padding: var(--space-4);
+      align-items: center;
+    }
+  }
+</style>

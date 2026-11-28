@@ -12,7 +12,7 @@ const gzipped = (text) => gzipSync(text, { level: 9 }).length;
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 
 const chunks = readdirSync(assetsDir).filter((name) => name.endsWith(".js"));
-const heroChunks = chunks.filter((name) => name.startsWith("projectGraph"));
+const heroChunks = chunks.filter((name) => name.startsWith("dataCenter"));
 const otherChunks = chunks.filter((name) => !heroChunks.includes(name));
 
 const inlineScripts = [...readFileSync("dist/index.html", "utf8").matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]

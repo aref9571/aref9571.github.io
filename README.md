@@ -1,6 +1,6 @@
 # aref9571.github.io
 
-My portfolio site. The home page opens with a 3D graph of my projects and the technology they share, then links to each section. On the Projects page, scrolling sends a "request" along a line, and each project is a stop on the way.
+My portfolio site. The home page opens with a small 3D data center: six server racks, one per project, with packets running along the cables. Hover a rack to pull it out, click it to open the project. Below it, four tiles lead to Projects, Experience, Education and About. On the Projects page, scrolling sends a "request" along a line, and each project plays a short step-by-step demo.
 
 Live at https://aref9571.github.io once GitHub Pages is switched on (see Deploy).
 
@@ -8,11 +8,11 @@ Live at https://aref9571.github.io once GitHub Pages is switched on (see Deploy)
 
 - [Astro](https://astro.build) 7, TypeScript, plain CSS with design tokens in `src/styles/tokens.css`
 - GSAP with ScrollTrigger for the request line and the project animations
-- three.js for the hero graph
+- three.js for the data center on the home page
 - Vitest for unit tests, Playwright and axe for browser and accessibility tests
 - GitHub Actions builds, tests and deploys to GitHub Pages
 
-The site is static. All text and links are plain HTML, so it works with JavaScript turned off. The animations and the 3D graph load afterwards, and only when they make sense: the 3D graph only on screens at least 960 px wide, and nothing moves if the visitor's system asks for reduced motion.
+The site is static. All text and links are plain HTML, so it works with JavaScript turned off. The animations and the 3D graph load afterwards, and only when they make sense: the 3D graph only on screens at least 960 px wide, and nothing moves if the visitor's system asks for reduced motion. Those visitors get `public/hero-datacenter.webp`, a still picture of the same scene.
 
 ## Run it locally
 
@@ -29,15 +29,20 @@ npm run dev        # http://localhost:4321
 | --- | --- |
 | Name, role, email, links, About text, skills | `src/data/profile.json` |
 | Jobs | `src/data/experience.json` |
-| Degrees, grades, top courses, thesis | `src/data/education.json` |
+| Degrees, grades, top courses, full transcripts, thesis | `src/data/education.json` |
 | Certificates | `src/data/certificates.json` |
 | Case studies | `src/content/projects/<slug>.md` |
-| The nodes and links in the 3D graph | `src/hero/graphData.ts` |
+| The racks in the 3D data center | `src/hero/rackData.ts` |
+| Your route on the About page | `route` in `src/data/profile.json` |
 | CV | `public/cv.pdf` |
 
-Each case study has front matter (title, order, summary, stack, status, tests, repo link, which animation to show) and six sections in this order: What it does, Architecture, The hard part, Decisions, Testing, Next. A unit test checks the order, so the build fails if one is missing.
+Each case study has front matter (title, order, summary, stack, status, tests, repo link, which animation to show, and the `steps` the demo walks through) and six sections in this order: What it does, Architecture, The hard part, Decisions, Testing, Next. A unit test checks the order, so the build fails if one is missing.
 
 `order` sets the position on the home page. Right now it's TraceLite, HookLine, JobTrackr API, Waste Sorting Vision, TraceLite Insights, Maks wallet.
+
+### Tile pictures
+
+The four pictures on the home page tiles are small three.js scenes in `scripts/tiles/render.html`. To change one, edit that file and run `node scripts/render-tiles.mjs`, then convert the PNGs in `public/tiles/` to WebP.
 
 ### Adding a demo video
 

@@ -1,0 +1,190 @@
+---
+import profile from "../data/profile.json";
+import { getProjects, projectPath } from "../lib/projects";
+import { projectsUsing } from "../lib/skills";
+
+const projects = await getProjects();
+const stacks = projects.map((project) => ({
+  slug: project.id,
+  title: project.data.title,
+  stack: project.data.stack,
+  href: projectPath(project),
+}));
+const groups = profile.skills.map((group) => ({
+  name: group.group,
+  skills: group.items.map((skill) => ({
+    name: skill,
+    projects: projectsUsing(skill, stacks).map((project) => ({
+      title: project.title,
+      href: stacks.find((item) => item.slug === project.slug)?.href ?? "/projects/",
+    })),
+  })),
+}));
+---
+<div class="skills-explorer" data-skill-explorer>
+  <div class="skills-explorer__groups">
+    {groups.map((group) => (
+      <div class="skills-explorer__group">
+        <h3>{group.name}</h3>
+        <ul>
+          {group.skills.map((skill) => (
+            <li>
+              <button type="button" aria-pressed="false" data-skill={skill.name} data-projects={JSON.stringify(skill.projects)}>
+                {skill.name}
+                {skill.projects.length > 0 ? <span class="count" aria-hidden="true">{skill.projects.length}</span> : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="skills-explorer__result" data-skill-result aria-live="polite">
+    <p class="skills-explorer__empty">Pick a skill on the left.</p>
+  </div>
+</div>
+<script>
+  interface LinkedProject {
+    title: string;
+    href: string;
+  }
+
+  const explorer = document.querySelector<HTMLElement>("[data-skill-explorer]");
+  const result = explorer?.querySelector<HTMLElement>("[data-skill-result]");
+  const buttons = [...(explorer?.querySelectorAll<HTMLButtonElement>("[data-skill]") ?? [])];
+
+  const show = (button: HTMLButtonElement) => {
+    if (!result) return;
+    buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    const projects: LinkedProject[] = JSON.parse(button.dataset.projects ?? "[]");
+    const heading = document.createElement("p");
+    heading.className = "skills-explorer__heading";
+    heading.textContent =
+      projects.length === 0
+        ? `${button.dataset.skill}: used in coursework, my traineeship and the tests behind my projects.`
+        : `${button.dataset.skill} in ${projects.length} ${projects.length === 1 ? "project" : "projects"}:`;
+    const list = document.createElement("ul");
+    projects.forEach((project) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = project.href;
+      link.textContent = project.title;
+      item.append(link);
+      list.append(item);
+    });
+    result.replaceChildren(heading, list);
+  };
+
+  buttons.forEach((button) => button.addEventListener("click", () => show(button)));
+</script>
+<style>
+  .skills-explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .skills-explorer__groups {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .skills-explorer__group {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .skills-explorer__group h3 {
+    font-size: var(--step-0);
+    color: var(--graphite);
+  }
+
+  .skills-explorer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skills-explorer button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .skills-explorer button:hover {
+    border-color: var(--cobalt);
+  }
+
+  .skills-explorer button[aria-pressed="true"] {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: var(--surface);
+  }
+
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    color: var(--ink);
+    font-size: 0.8rem;
+  }
+
+  .skills-explorer__result {
+    align-self: start;
+    display: grid;
+    gap: var(--space-2);
+    min-height: 10rem;
+    padding: var(--space-3);
+    border: 2px dashed var(--rule);
+    border-radius: calc(var(--radius) * 1.6);
+  }
+
+  .skills-explorer__result :global(.skills-explorer__heading) {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .skills-explorer__result :global(ul) {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .skills-explorer__result :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .skills-explorer__empty {
+    color: var(--graphite);
+  }
+
+  @media (min-width: 60rem) {
+    .skills-explorer {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    .skills-explorer__result {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+</style>

@@ -2,52 +2,102 @@
 import profile from "../data/profile.json";
 ---
 <section id="contact" class="contact" aria-labelledby="contact-title">
-  <p class="contact__status" aria-hidden="true">200 OK</p>
-  <h2 id="contact-title">Let's talk</h2>
-  <p>I'm looking for a junior backend role. The quickest way to reach me is email.</p>
-  <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
-  <ul class="contact__links">
-    <li><a href={profile.github}>GitHub</a></li>
-    <li><a href={profile.linkedin}>LinkedIn</a></li>
-    <li><a href={profile.cv}>CV (PDF)</a></li>
-  </ul>
+  <div class="contact__text">
+    <h2 id="contact-title">Let's talk</h2>
+    <p>I'm looking for a junior backend role. Email is the quickest way to reach me.</p>
+  </div>
+  <div class="contact__actions">
+    <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <div class="contact__buttons">
+      <button class="button contact__copy" type="button" data-copy-email={profile.email} hidden>Copy email</button>
+      <a class="button" href={profile.github}>GitHub</a>
+      <a class="button" href={profile.linkedin}>LinkedIn</a>
+      <a class="button" href={profile.cv}>CV (PDF)</a>
+    </div>
+  </div>
 </section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  if (button && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? "");
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Couldn't copy, use the link";
+      }
+      window.setTimeout(() => {
+        button.textContent = "Copy email";
+      }, 2500);
+    });
+  }
+</script>
 <style>
   .contact {
     display: grid;
-    gap: var(--space-2);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--rule);
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--ink);
+    color: var(--surface);
+    border-radius: calc(var(--radius) * 1.6);
   }
 
-  .contact__status {
-    font-family: var(--font-mono);
-    color: var(--moss);
-    font-size: var(--step-1);
-    font-weight: 700;
+  .contact__text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .contact h2 {
+    font-size: var(--step-3);
+  }
+
+  .contact__actions {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
   }
 
   .contact__email {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 5vw, 2.75rem);
+    font-size: clamp(1.15rem, 3.4vw, 2rem);
     font-weight: 700;
+    color: var(--surface);
     overflow-wrap: anywhere;
-    color: var(--cobalt);
+    text-decoration-color: var(--cobalt);
+    text-decoration-thickness: 3px;
   }
 
-  .contact__links {
+  .contact__buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: var(--space-1);
   }
 
-  .contact__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
+  .contact .button {
+    border-color: var(--surface);
+    color: var(--surface);
+  }
+
+  .contact .button:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .contact__copy[hidden] {
+    display: none;
+  }
+
+  .contact .contact__copy {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+  }
+
+  @media (min-width: 60rem) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      padding: var(--space-5);
+      align-items: center;
+    }
   }
 </style>

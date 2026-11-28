@@ -9,19 +9,117 @@
   "linkedin": "https://www.linkedin.com/in/aref-hosseini-6a7b52302",
   "cv": "/cv.pdf",
   "languages": [
-    { "name": "Persian", "level": "native" },
-    { "name": "English", "level": "professional working proficiency" }
+    {
+      "name": "Persian",
+      "level": "native"
+    },
+    {
+      "name": "English",
+      "level": "professional working proficiency"
+    }
   ],
   "about": [
-    "I'm a final-year Computer Science student at Ventspils University of Applied Sciences in Latvia. I spent a year on Erasmus at the University of Oulu in Finland, and a summer as a software trainee at Istanbul Arel University.",
-    "I like the part of software most people never see: the API that has to say no to a bad request, the queue that has to survive a crash, the migration that has to run twice without breaking anything. Most of my projects are about that, and all of them have tests that run in CI.",
-    "My bachelor thesis tests the Transactional Outbox pattern in a wallet backend I'm building, Maks. I'm looking for a junior backend role, mainly Java and Spring Boot, also Python."
+    "I build the part of software most people never see: the API that has to say no to a bad request, the queue that has to survive a crash, the migration that has to run twice without breaking anything.",
+    "Every project I put on GitHub has tests that run in CI, and most of them run against a real PostgreSQL in Docker. I'd rather show you a test that proves a race condition is handled than tell you I'm careful.",
+    "I'm looking for a junior backend role, mainly Java and Spring Boot, also Python. I can work part-time now and full-time from July 2027."
   ],
   "skills": [
-    { "group": "Languages", "items": ["Java", "Python", "SQL"] },
-    { "group": "Backend", "items": ["Spring Boot", "Spring Security", "Spring Data JPA", "FastAPI", "SQLAlchemy", "REST API design"] },
-    { "group": "Data", "items": ["PostgreSQL", "Flyway", "Alembic", "DuckDB"] },
-    { "group": "Testing", "items": ["JUnit 5", "Mockito", "AssertJ", "Testcontainers", "pytest"] },
-    { "group": "Tooling", "items": ["Docker", "Docker Compose", "GitHub Actions", "Maven", "Git", "Linux"] }
+    {
+      "group": "Languages",
+      "items": [
+        "Java",
+        "Python",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Spring Boot",
+        "Spring Security",
+        "JPA",
+        "FastAPI",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "PostgreSQL",
+        "Flyway",
+        "Alembic",
+        "DuckDB"
+      ]
+    },
+    {
+      "group": "Testing",
+      "items": [
+        "JUnit 5",
+        "Mockito",
+        "Testcontainers",
+        "pytest"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "ONNX Runtime"
+      ]
+    },
+    {
+      "group": "Tooling",
+      "items": [
+        "Docker",
+        "GitHub Actions",
+        "Maven",
+        "Git",
+        "Linux"
+      ]
+    }
+  ],
+  "route": [
+    {
+      "id": "tehran",
+      "place": "Tehran",
+      "country": "Iran",
+      "dates": "Feb 2023 to May 2024",
+      "title": "Backend developer, part-time",
+      "text": "My first backend job, at Sama Tajhiz Vira. I helped build REST APIs with FastAPI and PostgreSQL in a small team and saw how Docker deployments on AWS work in practice.",
+      "lat": 35.7,
+      "lon": 51.4
+    },
+    {
+      "id": "ventspils",
+      "place": "Ventspils",
+      "country": "Latvia",
+      "dates": "Sep 2024 to Jun 2027",
+      "title": "BSc Computer Science",
+      "text": "Ventspils University of Applied Sciences. Maths, operating systems and programming, with an 8.5 / 10 average so far. I'm in my final year and writing my thesis on the Transactional Outbox pattern.",
+      "lat": 57.4,
+      "lon": 21.6
+    },
+    {
+      "id": "oulu",
+      "place": "Oulu",
+      "country": "Finland",
+      "dates": "Aug 2025 to Jun 2026",
+      "title": "Erasmus+ exchange year",
+      "text": "A full year at the University of Oulu: databases, software engineering, AI and Programming 2. 60 credits with the top grade in 9 of 12 courses.",
+      "lat": 65.0,
+      "lon": 25.5
+    },
+    {
+      "id": "istanbul",
+      "place": "Istanbul",
+      "country": "Türkiye",
+      "dates": "Jul 2026 to Aug 2026",
+      "title": "Erasmus+ software traineeship",
+      "text": "A summer at Istanbul Arel University building and testing applications with Java, FastAPI and PostgreSQL, plus my first real work with JWT, role-based access and AWS.",
+      "lat": 41.0,
+      "lon": 29.0
+    }
   ]
 }

@@ -1,0 +1,127 @@
+---
+import education from "../data/education.json";
+---
+<details class="all-grades">
+  <summary>Show all grades</summary>
+  <div class="all-grades__tables">
+    {education.transcripts.map((transcript) => (
+      <div class="all-grades__table">
+        <table>
+          <caption>
+            {transcript.school}
+            <span>Grade scale {transcript.scale}</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Course</th>
+              <th scope="col">{transcript.unit === "ECTS" ? "ECTS" : "Credits"}</th>
+              <th scope="col">Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {transcript.courses.map(([name, credits, grade]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td>{credits}</td>
+                <td>{grade}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+</details>
+<style>
+  .all-grades summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 var(--space-3);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .all-grades summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .all-grades summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+  }
+
+  .all-grades[open] summary::after {
+    content: "−";
+  }
+
+  .all-grades summary:hover {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .all-grades__tables {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .all-grades__table {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  caption {
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    padding-bottom: var(--space-1);
+  }
+
+  caption span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 400;
+    color: var(--graphite);
+  }
+
+  th,
+  td {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  thead th {
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  thead th:not(:first-child) {
+    text-align: right;
+  }
+
+  @media (min-width: 60rem) {
+    .all-grades__tables {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

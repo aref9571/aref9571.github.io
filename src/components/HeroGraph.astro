@@ -1,9 +1,9 @@
 ---
-import { graphDescription } from "../hero/graphData";
+import { heroDescription } from "../hero/rackData";
 ---
 <figure class="hero-graph" data-hero-graph>
-  <img src="/hero-graph.svg" alt={graphDescription} width="500" height="420" decoding="async" />
-  <figcaption>Drag to turn it. Click a project to open it.</figcaption>
+  <img src="/hero-datacenter.webp" alt={heroDescription} width="960" height="800" decoding="async" />
+  <figcaption>Hover a rack to pull it out. Click it to open the project.</figcaption>
 </figure>
 <script>
   const container = document.querySelector<HTMLElement>("[data-hero-graph]");
@@ -14,11 +14,11 @@ import { graphDescription } from "../hero/graphData";
   const start = () => {
     if (!container || stop || starting) return;
     starting = true;
-    import("../hero/projectGraph")
-      .then(({ startProjectGraph }) => {
+    import("../hero/dataCenter")
+      .then(({ startDataCenter }) => {
         starting = false;
         if (!query.matches) return;
-        stop = startProjectGraph(container);
+        stop = startDataCenter(container);
         container.classList.add("is-live");
       })
       .catch(() => {
@@ -47,9 +47,9 @@ import { graphDescription } from "../hero/graphData";
     display: grid;
     gap: var(--space-1);
     width: 100%;
-    max-width: 30rem;
+    max-width: 36rem;
     margin-inline: auto;
-    aspect-ratio: 500 / 420;
+    aspect-ratio: 6 / 5;
   }
 
   .hero-graph img {
@@ -96,7 +96,7 @@ import { graphDescription } from "../hero/graphData";
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0 0.75rem;
+    padding: 0 0.6rem;
     border-radius: 999px;
     background: var(--surface);
     border: 1px solid var(--rule);
