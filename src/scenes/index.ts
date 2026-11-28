@@ -1,6 +1,5 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { mount as tracelite } from "./tracelite";
 import { mount as hookline } from "./hookline";
 import { mount as jobtrackr } from "./jobtrackr";
@@ -12,8 +11,6 @@ import type { Scene, SceneFactory } from "./types";
 const factories: Record<string, SceneFactory> = { tracelite, hookline, jobtrackr, waste, insights, maks };
 
 let running = false;
-let lenis: Lenis | undefined;
-const tick = (time: number) => lenis?.raf(time * 1000);
 const scenes: Scene[] = [];
 const triggers: ScrollTrigger[] = [];
 
@@ -35,8 +32,8 @@ function mountScenes() {
       showSteps(0);
       triggers.push(ScrollTrigger.create({
         trigger: stop,
-        start: "top 35%",
-        end: "bottom 75%",
+        start: "top 30%",
+        end: "bottom 70%",
         animation: scene.timeline(),
         scrub: 0.3,
         onUpdate: (self) => {
@@ -90,10 +87,6 @@ export function start() {
   running = true;
   document.documentElement.classList.add("motion");
   gsap.registerPlugin(ScrollTrigger);
-  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1.15 });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
   mountScenes();
   startRequestLine();
   document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -104,9 +97,6 @@ export function stop() {
   running = false;
   document.documentElement.classList.remove("motion");
   document.querySelectorAll(".scene-steps li").forEach((step) => step.setAttribute("data-active", ""));
-  gsap.ticker.remove(tick);
-  lenis?.destroy();
-  lenis = undefined;
   triggers.splice(0).forEach((trigger) => trigger.kill());
   scenes.splice(0).forEach((scene) => scene.destroy());
   document.querySelectorAll<HTMLElement>("[data-scene-mount]").forEach((element) => {

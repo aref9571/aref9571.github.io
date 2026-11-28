@@ -79,19 +79,6 @@ canvas {
   display: block;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 .skip-link {
   position: absolute;
   left: var(--space-2);
