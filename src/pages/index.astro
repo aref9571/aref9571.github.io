@@ -2,7 +2,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
-import HeroGraph from "../components/HeroGraph.astro";
 import SectionTiles from "../components/SectionTiles.astro";
 import profile from "../data/profile.json";
 
@@ -26,7 +25,7 @@ const person = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <SiteHeader />
   <main id="main" class="wrap home">
-    <Hero><HeroGraph /></Hero>
+    <Hero />
     <SectionTiles />
   </main>
 </BaseLayout>

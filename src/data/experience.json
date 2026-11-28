@@ -4,9 +4,8 @@
     "org": "Istanbul Arel University, Türkiye (Erasmus+ traineeship)",
     "dates": "Jul 2026 to Aug 2026",
     "points": [
-      "Built and maintained applications with Java, FastAPI and PostgreSQL.",
-      "Tested and debugged applications and fixed defects.",
-      "First hands-on work with AWS, JWT authentication and role-based access control."
+      "Developed and maintained applications using Java, FastAPI and PostgreSQL; tested changes, debugged issues and fixed defects.",
+      "Gained hands-on experience with AWS, JWT authentication and role-based access control."
     ]
   },
   {
@@ -14,9 +13,8 @@
     "org": "Sama Tajhiz Vira, Tehran",
     "dates": "Feb 2023 to May 2024",
     "points": [
-      "Helped build REST APIs with FastAPI and PostgreSQL in a backend team.",
-      "Supported Docker-based deployment of services hosted on AWS.",
-      "Worked with Git and CI/CD in a shared codebase."
+      "Contributed to REST API development with FastAPI and PostgreSQL as part of a backend team.",
+      "Supported Docker-based deployments on AWS and used Git and CI/CD workflows in the shared codebase."
     ]
   }
 ]
