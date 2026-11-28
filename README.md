@@ -1,6 +1,6 @@
 # aref9571.github.io
 
-My portfolio site. The home page opens with a small 3D data center: six server racks, one per project, with packets running along the cables. Hover a rack to pull it out, click it to open the project. Below it, four tiles lead to Projects, Experience, Education and About. On the Projects page, scrolling sends a "request" along a line, and each project plays a short step-by-step demo.
+My portfolio site. The home page opens with a small 3D data center: six server racks, one per project, with packets running along the cables. Hover a rack to pull it out, click it to open the project. Next to it, your intro and buttons; below, four cards lead to Projects, Experience, Education and About, each with a small live preview of what's inside. On the Projects page, scrolling sends a "request" along a line, and each project plays a short step-by-step demo.
 
 Live at https://aref9571.github.io once GitHub Pages is switched on (see Deploy).
 
@@ -39,10 +39,6 @@ npm run dev        # http://localhost:4321
 Each case study has front matter (title, order, summary, stack, status, tests, repo link, which animation to show, and the `steps` the demo walks through) and six sections in this order: What it does, Architecture, The hard part, Decisions, Testing, Next. A unit test checks the order, so the build fails if one is missing.
 
 `order` sets the position on the home page. Right now it's TraceLite, HookLine, JobTrackr API, Waste Sorting Vision, TraceLite Insights, Maks wallet.
-
-### Tile pictures
-
-The four pictures on the home page tiles are small three.js scenes in `scripts/tiles/render.html`. To change one, edit that file and run `node scripts/render-tiles.mjs`, then convert the PNGs in `public/tiles/` to WebP.
 
 ### Adding a demo video
 

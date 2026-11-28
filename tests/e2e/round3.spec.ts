@@ -54,7 +54,7 @@ test.describe("home link", () => {
 });
 
 test.describe("3D project map", () => {
-  test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: "no-preference" });
+  test.use({ viewport: { width: 390, height: 420 }, reducedMotion: "no-preference", hasTouch: true, isMobile: true });
 
   test("waits until it is scrolled into view before loading", async ({ page }) => {
     const scripts: string[] = [];

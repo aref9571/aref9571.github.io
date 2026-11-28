@@ -1,63 +1,119 @@
 ---
 import experience from "../data/experience.json";
 import education from "../data/education.json";
+import certificates from "../data/certificates.json";
 import profile from "../data/profile.json";
 import { getProjects } from "../lib/projects";
 
-const projects = await getProjects();
-const latestJob = experience.at(0);
-const degree = education.degrees.at(0);
+const projects = (await getProjects()).map((project) => ({
+  title: project.data.title,
+  language: (project.data.stack.at(0) ?? "").replace(/\s[\d.]+$/, ""),
+  inProgress: project.data.inProgress,
+}));
 
-const tiles = [
-  {
-    href: "/projects/",
-    title: "Projects",
-    fact: `${projects.length} backend projects`,
-    text: projects.map((project) => project.data.title).join(", "),
-    image: "/tiles/projects.webp",
-    main: true,
-  },
-  {
-    href: "/experience/",
-    title: "Experience",
-    fact: `${experience.length} roles`,
-    text: latestJob ? `Latest: ${latestJob.role}, ${latestJob.dates}` : "",
-    image: "/tiles/experience.webp",
-  },
-  {
-    href: "/education/",
-    title: "Education",
-    fact: degree?.grade ?? "",
-    text: "BSc Computer Science, Erasmus+ in Oulu, full grades and certificates",
-    image: "/tiles/education.webp",
-  },
-  {
-    href: "/about/",
-    title: "About & contact",
-    fact: profile.location,
-    text: "My route so far, the skills I use, and how to reach me",
-    image: "/tiles/about.webp",
-  },
-];
+const jobs = experience.map((job) => ({
+  year: (job.dates.match(/\d{4}/g) ?? []).at(0) ?? "",
+  role: job.role,
+  org: job.org.replace(/\s*\(.*\)$/, "").split(",").at(0) ?? job.org,
+}));
+
+const grades = education.degrees.map((degree) => ({
+  value: degree.grade.replace(" average", ""),
+  school: degree.school.includes("Oulu") ? "Oulu" : "Ventspils",
+}));
+
+const width = 240;
+const height = 150;
+const lon = (value: number) => Math.round(70 + ((value - 20) / 32) * (width - 140));
+const lat = (value: number) => Math.round(16 + ((66 - value) / 31) * (height - 32));
+const stops = profile.route.map((stop) => {
+  const x = lon(stop.lon);
+  const leftSide = stop.place === "Ventspils";
+  return { place: stop.place, x, y: lat(stop.lat), labelX: leftSide ? x - 9 : x + 9, anchor: leftSide ? "end" : "start" };
+});
+const path = stops.map((stop, index) => `${index === 0 ? "M" : "L"}${stop.x} ${stop.y}`).join(" ");
 ---
-<nav class="tiles" aria-label="Sections">
-  <ul>
-    {tiles.map((tile) => (
-      <li class:list={["tile", { "tile--main": tile.main }]}>
-        <a href={tile.href}>
-          <img src={tile.image} alt="" width="640" height="400" loading="lazy" decoding="async" />
-          <span class="tile__body">
-            <span class="tile__title">{tile.title}</span>
-            <span class="tile__fact">{tile.fact}</span>
-            <span class="tile__text">{tile.text}</span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+<ul class="tiles">
+  <li>
+    <a href="/projects/">
+      <span class="tile__head">
+        <span class="tile__title">Projects</span>
+        <span class="tile__fact">{projects.length} backend projects</span>
+      </span>
+      <div class="tile__preview">
+        <ul class="preview-projects">
+          {projects.map((project) => (
+            <li>
+              <span class:list={["dot", { "dot--wip": project.inProgress }]} aria-hidden="true"></span>
+              <span class="preview-projects__name">{project.title}</span>
+              <span class="preview-projects__lang">{project.language}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <span class="tile__text">Case studies, demos and step-by-step walkthroughs.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/experience/">
+      <span class="tile__head">
+        <span class="tile__title">Experience</span>
+        <span class="tile__fact">{experience.length} roles</span>
+      </span>
+      <div class="tile__preview">
+        <ol class="preview-timeline">
+          {jobs.map((job) => (
+            <li>
+              <span class="preview-timeline__year">{job.year}</span>
+              <span class="preview-timeline__role">{job.role}</span>
+              <span class="preview-timeline__org">{job.org}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <span class="tile__text">Backend work with FastAPI and PostgreSQL, and an Erasmus+ traineeship.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/education/">
+      <span class="tile__head">
+        <span class="tile__title">Education</span>
+        <span class="tile__fact">BSc Computer Science</span>
+      </span>
+      <div class="tile__preview">
+        <div class="preview-grades">
+          {grades.map((grade) => (
+            <div>
+              <span class="preview-grades__value">{grade.value}</span>
+              <span class="preview-grades__school">{grade.school}</span>
+            </div>
+          ))}
+        </div>
+        <span class="preview-grades__extra">{certificates.length} certificates, full grade list inside</span>
+      </div>
+      <span class="tile__text">Degrees, every grade from both transcripts, and my thesis.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/about/">
+      <span class="tile__head">
+        <span class="tile__title">About</span>
+        <span class="tile__fact">And how to contact me</span>
+      </span>
+      <div class="tile__preview">
+        <svg class="preview-route" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+          <path d={path} />
+          {stops.map((stop) => <circle cx={stop.x} cy={stop.y} r="5" />)}
+          {stops.map((stop) => <text x={stop.labelX} y={stop.y + 4} text-anchor={stop.anchor}>{stop.place}</text>)}
+        </svg>
+        <span class="visually-hidden">My route: {stops.map((stop) => stop.place).join(", ")}</span>
+      </div>
+      <span class="tile__text">My route so far, the skills I use, and how to reach me.</span>
+    </a>
+  </li>
+</ul>
 <style>
-  .tiles ul {
+  .tiles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
@@ -66,12 +122,15 @@ const tiles = [
     list-style: none;
   }
 
-  .tile a {
-    position: relative;
+  .tiles > li {
     display: grid;
-    grid-template-rows: auto 1fr;
-    height: 100%;
-    overflow: hidden;
+  }
+
+  .tiles > li > a {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-2);
+    padding: var(--space-3);
     background: var(--surface);
     border: 1px solid var(--rule);
     border-radius: calc(var(--radius) * 1.6);
@@ -80,30 +139,15 @@ const tiles = [
     transition: border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out;
   }
 
-  .tile a:hover {
+  .tiles > li > a:hover {
     border-color: var(--cobalt);
     transform: translateY(-3px);
-    box-shadow: 0 14px 30px color-mix(in srgb, var(--ink) 14%, transparent);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--ink) 12%, transparent);
   }
 
-  .tile img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: contain;
-    background: linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 100%);
-    transition: transform 300ms ease-out;
-  }
-
-  .tile a:hover img {
-    transform: scale(1.04);
-  }
-
-  .tile__body {
+  .tile__head {
     display: grid;
-    align-content: start;
-    gap: 0.3rem;
-    padding: var(--space-3);
+    gap: 0.15rem;
   }
 
   .tile__title {
@@ -114,8 +158,19 @@ const tiles = [
   }
 
   .tile__fact {
+    font-size: var(--step--1);
     font-weight: 600;
     color: var(--cobalt);
+  }
+
+  .tile__preview {
+    display: grid;
+    align-content: center;
+    gap: var(--space-1);
+    min-height: 11.5rem;
+    padding: var(--space-2);
+    background: var(--paper);
+    border-radius: var(--radius);
   }
 
   .tile__text {
@@ -123,42 +178,160 @@ const tiles = [
     color: var(--graphite);
   }
 
-  .tile--main a {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--surface);
+  .preview-projects {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
   }
 
-  .tile--main img {
-    background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--cobalt) 35%, var(--ink)) 0%, var(--ink) 70%);
+  .preview-projects li {
+    display: grid;
+    grid-template-columns: 0.6rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
   }
 
-  .tile--main .tile__fact,
-  .tile--main .tile__text {
-    color: var(--paper-deep);
+  .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--moss);
+  }
+
+  .dot--wip {
+    background: var(--amber-bright);
+  }
+
+  .preview-projects__name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .preview-projects__lang {
+    color: var(--graphite);
+    font-size: 0.78rem;
+  }
+
+  .preview-timeline {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+    list-style: none;
+  }
+
+  .preview-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    background: var(--rule);
+  }
+
+  .preview-timeline li {
+    position: relative;
+    display: grid;
+    gap: 0.05rem;
+    font-size: 0.85rem;
+  }
+
+  .preview-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: 0.3rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+
+  .preview-timeline__year {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--graphite);
+  }
+
+  .preview-timeline__role {
+    font-weight: 600;
+  }
+
+  .preview-timeline__org {
+    color: var(--graphite);
+  }
+
+  .preview-grades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .preview-grades div {
+    display: grid;
+  }
+
+  .preview-grades__value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .preview-grades__school,
+  .preview-grades__extra {
+    font-size: 0.8rem;
+    color: var(--graphite);
+  }
+
+  .preview-route {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .preview-route text {
+    fill: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .preview-route path {
+    fill: none;
+    stroke: var(--cobalt);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+  }
+
+  .preview-route circle {
+    fill: var(--surface);
+    stroke: var(--cobalt);
+    stroke-width: 2.5;
   }
 
   @media (min-width: 40rem) {
-    .tiles ul {
+    .tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 60rem) {
-    .tile a {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      grid-template-rows: auto;
-      align-items: center;
-    }
-
-    .tile img {
-      height: 100%;
+  @media (min-width: 64rem) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tile a:hover,
-    .tile a:hover img {
+    .tiles > li > a:hover {
       transform: none;
     }
   }

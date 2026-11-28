@@ -26,11 +26,10 @@ const person = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <SiteHeader />
   <main id="main" class="wrap home">
-    <Hero />
-    <SectionTiles />
-    <section class="project-map" aria-labelledby="project-map-title">
-      <h2 id="project-map-title">Interactive project map</h2>
-      <HeroGraph />
+    <Hero><HeroGraph /></Hero>
+    <section class="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore</h2>
+      <SectionTiles />
     </section>
   </main>
 </BaseLayout>
@@ -39,14 +38,14 @@ const person = {
     padding-bottom: var(--space-6);
   }
 
-  .project-map {
+  .explore {
     display: grid;
-    justify-items: center;
-    gap: var(--space-2);
-    padding-top: var(--space-5);
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--rule);
   }
 
-  .project-map h2 {
+  .explore h2 {
     font-size: var(--step-2);
   }
 </style>

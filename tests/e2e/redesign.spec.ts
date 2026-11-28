@@ -18,15 +18,12 @@ test.describe("education", () => {
 });
 
 test.describe("home tiles", () => {
-  test("show four tiles with a picture each, about and contact merged", async ({ page }) => {
+  test("show four cards with a live preview each, about and contact merged", async ({ page }) => {
     await page.goto("/");
     const hrefs = await page.locator(".tiles a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     expect(hrefs).toEqual(["/projects/", "/experience/", "/education/", "/about/"]);
-    await expect(page.locator(".tiles a img")).toHaveCount(4);
-    const loaded = await page.locator(".tiles a img").evaluateAll((images) =>
-      Promise.all(images.map((image) => (image as HTMLImageElement).decode().then(() => (image as HTMLImageElement).naturalWidth))),
-    );
-    expect(Math.min(...loaded)).toBeGreaterThan(100);
+    await expect(page.locator(".tiles .tile__preview")).toHaveCount(4);
+    await expect(page.locator(".tiles img")).toHaveCount(0);
   });
 });
 
