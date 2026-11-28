@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  demo?: string;
+  poster?: string;
+  captions?: string;
+}
+
+const { title, demo, poster, captions } = Astro.props;
+---
+<section id="demo" class="demo" aria-labelledby="demo-title">
+  <h2 id="demo-title">Demo</h2>
+  {demo ? (
+    <video controls preload="none" playsinline poster={poster} width="1280" height="720">
+      <source src={demo} type="video/mp4" />
+      {captions ? <track kind="captions" src={captions} srclang="en" label="English" default /> : null}
+      <a href={demo}>Download the {title} demo video</a>
+    </video>
+  ) : (
+    <div class="demo__placeholder">
+      <p><strong>Demo coming soon.</strong> A one-minute walkthrough of {title} will go here.</p>
+      <p>Until then, the code and the README are on GitHub.</p>
+    </div>
+  )}
+</section>
+<style>
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .demo__placeholder {
+    display: grid;
+    gap: var(--space-1);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 2px dashed var(--rule);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+
+  .demo__placeholder p {
+    margin-inline: auto;
+  }
+</style>
