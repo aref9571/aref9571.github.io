@@ -10,7 +10,7 @@ const { project } = Astro.props;
 const { data } = project;
 const headingId = `stop-${project.id}`;
 ---
-<section class="stop project-stop" data-stop={data.scene} aria-labelledby={headingId}>
+<section id={`project-${project.id}`} class="stop project-stop" data-stop={data.scene} aria-labelledby={headingId}>
   <span class="node" aria-hidden="true"></span>
   <div class="project-stop__text">
     <h3 id={headingId}>{data.title}</h3>

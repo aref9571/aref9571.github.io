@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
+import HeroGraph from "../components/HeroGraph.astro";
 import ProjectStop from "../components/ProjectStop.astro";
 import MoreOnGitHub from "../components/MoreOnGitHub.astro";
 import Experience from "../components/Experience.astro";
@@ -21,7 +22,7 @@ const projects = await getProjects();
   <SiteHeader />
   <main id="main" class="wrap route">
     <span class="request-dot" data-request-dot aria-hidden="true" hidden></span>
-    <Hero />
+    <Hero><HeroGraph /></Hero>
     <section id="work" aria-labelledby="work-title">
       <div class="stop work-heading" data-stop="work">
         <span class="node" aria-hidden="true"></span>
