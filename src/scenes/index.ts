@@ -35,7 +35,7 @@ function mountScenes() {
         start: "top 30%",
         end: "bottom 70%",
         animation: scene.timeline(),
-        scrub: 0.5,
+        scrub: 0.3,
         onUpdate: (self) => {
           element.dataset.sceneState = self.progress >= 1 ? "final" : self.progress > 0 ? "playing" : "ready";
           showSteps(self.progress >= 0.98 ? 1 : self.progress);

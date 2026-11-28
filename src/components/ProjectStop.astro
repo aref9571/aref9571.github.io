@@ -148,7 +148,7 @@ const hasDemo = Boolean(resolveDemo(data, publicFileExists).video);
   }
 
   :global(html.motion) .project-stop {
-    min-height: 170vh;
+    min-height: 125vh;
     align-items: start;
   }
 
@@ -163,6 +163,18 @@ const hasDemo = Boolean(resolveDemo(data, publicFileExists).video);
     align-items: center;
     min-height: 44px;
     font-weight: 600;
+  }
+
+  @media (max-width: 59.999rem) {
+    :global(html.motion) .project-stop {
+      min-height: auto;
+      align-items: center;
+    }
+
+    :global(html.motion) .project-stop__demo,
+    :global(html.motion) .project-stop__text {
+      position: static;
+    }
   }
 
   @media (min-width: 60rem) {
