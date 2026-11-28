@@ -1,0 +1,64 @@
+---
+import experience from "../data/experience.json";
+---
+<section id="experience" class="stop chapter" data-stop="experience" aria-labelledby="experience-title">
+  <span class="node" aria-hidden="true"></span>
+  <h2 id="experience-title">Experience</h2>
+  <ol class="jobs">
+    {experience.map((job) => (
+      <li>
+        <div class="jobs__head">
+          <h3>{job.role}</h3>
+          <p class="jobs__org">{job.org}</p>
+          <p class="jobs__dates">{job.dates}</p>
+        </div>
+        <ul>
+          {job.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .jobs {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .jobs > li {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .jobs__head {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .jobs__dates {
+    color: var(--graphite);
+    font-size: var(--step--1);
+  }
+
+  .jobs ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+    max-width: var(--measure);
+  }
+
+  @media (min-width: 60rem) {
+    .jobs > li {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-4);
+    }
+  }
+</style>

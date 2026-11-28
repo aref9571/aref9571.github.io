@@ -1,0 +1,50 @@
+---
+import profile from "../data/profile.json";
+---
+<section id="contact" class="stop chapter contact" data-stop="contact" aria-labelledby="contact-title">
+  <span class="node node--end" aria-hidden="true"></span>
+  <p class="contact__status" aria-hidden="true">200 OK</p>
+  <h2 id="contact-title">Let's talk</h2>
+  <p>I'm looking for a junior backend role. The quickest way to reach me is email.</p>
+  <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+  <ul class="contact__links">
+    <li><a href={profile.github}>GitHub</a></li>
+    <li><a href={profile.linkedin}>LinkedIn</a></li>
+    <li><a href={profile.cv}>CV (PDF)</a></li>
+  </ul>
+</section>
+<style>
+  .contact {
+    padding-bottom: var(--space-7);
+  }
+
+  .contact__status {
+    font-family: var(--font-mono);
+    color: var(--moss);
+    font-size: var(--step-1);
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 5vw, 2.75rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    color: var(--cobalt);
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+</style>

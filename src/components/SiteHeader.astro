@@ -1,0 +1,77 @@
+---
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/cv.pdf", label: "CV" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__name" href="/">Aref Hosseini</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: saturate(1.2) blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 3.5rem;
+  }
+
+  .site-header__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  nav a:hover {
+    color: var(--cobalt);
+  }
+
+  @media (max-width: 30rem) {
+    .site-header__name {
+      display: none;
+    }
+
+    .site-header__inner {
+      justify-content: center;
+    }
+  }
+</style>

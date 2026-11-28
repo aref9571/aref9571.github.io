@@ -1,0 +1,74 @@
+---
+import profile from "../data/profile.json";
+---
+<section class="hero stop" aria-labelledby="hero-title" data-stop="hero">
+  <span class="node" aria-hidden="true"></span>
+  <div class="hero__text">
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="hero__role">{profile.role}</p>
+    <p class="hero__meta">{profile.location}. {profile.graduation}.</p>
+    <div class="hero__actions">
+      <a class="button button--primary" href={`mailto:${profile.email}`}>Email me</a>
+      <a class="button" href={profile.cv}>Download CV</a>
+    </div>
+    <p class="hero__availability">{profile.availability}</p>
+  </div>
+  <div class="hero__graph" data-hero-graph>
+    <slot />
+  </div>
+</section>
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-5) var(--space-6);
+    align-items: center;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .hero__text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .hero__role {
+    font-size: var(--step-2);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .hero__meta,
+  .hero__availability {
+    color: var(--graphite);
+  }
+
+  .hero__availability {
+    font-size: var(--step--1);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .hero__graph {
+    min-height: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      min-height: calc(100svh - 3.5rem);
+      padding-block: var(--space-4);
+    }
+  }
+</style>

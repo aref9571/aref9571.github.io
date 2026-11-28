@@ -1,0 +1,56 @@
+---
+const more = [
+  {
+    title: "Java Foundations",
+    href: "https://github.com/aref9571/java-foundations",
+    text: "A 26-day study of core Java on one domain: collections, streams, immutability and concurrency. 302 tests passing.",
+  },
+  {
+    title: "Numerical Methods",
+    href: "https://github.com/aref9571/numerical-methods-java",
+    text: "A Java library with an expression parser, symbolic derivatives, Taylor series and root finding. 523 tests passing.",
+  },
+];
+---
+<section class="more" aria-labelledby="more-title">
+  <h3 id="more-title">More on GitHub</h3>
+  <ul>
+    {more.map((item) => (
+      <li>
+        <a href={item.href}>{item.title}</a>
+        <span>{item.text}</span>
+      </li>
+    ))}
+  </ul>
+  <p><a href="https://github.com/aref9571">All repositories on github.com/aref9571</a></p>
+</section>
+<style>
+  .more {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 0.2rem;
+    max-width: var(--measure);
+  }
+
+  li a {
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,67 @@
+.route {
+  --line-left: 0.4rem;
+  --indent: 1.9rem;
+  position: relative;
+}
+
+.route::before {
+  content: "";
+  position: absolute;
+  left: var(--line-left);
+  top: 4rem;
+  bottom: 10rem;
+  width: 2px;
+  background: var(--ink);
+}
+
+.stop {
+  --pad: var(--space-5);
+  position: relative;
+  padding-left: var(--indent);
+  padding-top: var(--pad);
+}
+
+.chapter {
+  --pad: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.hero.stop {
+  --pad: var(--space-5);
+}
+
+.node {
+  position: absolute;
+  left: calc(var(--line-left) - 7px);
+  top: calc(var(--pad) + 0.7rem);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+
+.node--end {
+  background: var(--moss);
+  border-color: var(--moss);
+}
+
+.work-heading {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.work-heading p {
+  color: var(--graphite);
+}
+
+@media (min-width: 48rem) {
+  .route {
+    --line-left: 1rem;
+    --indent: 4rem;
+  }
+}

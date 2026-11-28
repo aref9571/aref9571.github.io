@@ -1,10 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import ProjectStop from "../components/ProjectStop.astro";
+import MoreOnGitHub from "../components/MoreOnGitHub.astro";
+import Experience from "../components/Experience.astro";
+import BuildLog from "../components/BuildLog.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { getProjects } from "../lib/projects";
+import "../styles/route.css";
+
+const projects = await getProjects();
 ---
-<BaseLayout title="Aref Hosseini, backend developer" description="Backend developer working in Java and Python. Projects, demos, education and contact.">
-  <main id="main">
-    <h1>Aref Hosseini</h1>
-    <a href="mailto:aref.hosseini.9571@gmail.com">Email me</a>
-    <a href="/cv.pdf">Download CV</a>
+<BaseLayout
+  title="Aref Hosseini, backend developer (Java and Python)"
+  description="Backend developer in Ventspils, Latvia, graduating June 2027. Six projects with demos: error monitoring, webhook delivery, a job tracking API, an image classifier, spike detection and a wallet backend."
+>
+  <SiteHeader />
+  <main id="main" class="wrap route">
+    <Hero />
+    <section id="work" aria-labelledby="work-title">
+      <div class="stop work-heading" data-stop="work">
+        <span class="node" aria-hidden="true"></span>
+        <h2 id="work-title">Work</h2>
+        <p>Six backend projects. Each one has a case study and its own tests in CI.</p>
+      </div>
+      {projects.map((project) => <ProjectStop project={project} />)}
+      <div class="stop"><MoreOnGitHub /></div>
+    </section>
+    <Experience />
+    <BuildLog />
+    <About />
+    <Contact />
   </main>
 </BaseLayout>

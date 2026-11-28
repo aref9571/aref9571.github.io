@@ -1,0 +1,63 @@
+---
+import { existsSync } from "node:fs";
+import profile from "../data/profile.json";
+
+const hasPhoto = existsSync("public/photo.jpg");
+---
+<section id="about" class="stop chapter" data-stop="about" aria-labelledby="about-title">
+  <span class="node" aria-hidden="true"></span>
+  <h2 id="about-title">About</h2>
+  <div class="about">
+    {hasPhoto ? (
+      <img class="about__photo" src="/photo.jpg" alt="Aref Hosseini" width="480" height="600" loading="lazy" decoding="async" />
+    ) : null}
+    <div class="about__text">
+      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+      <ul class="languages">
+        {profile.languages.map((language) => <li>{language.name}, {language.level}</li>)}
+      </ul>
+      <div class="skills">
+        {profile.skills.map((group) => (
+          <p><strong>{group.group}:</strong> {group.items.join(", ")}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .about__text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .about__photo {
+    width: min(100%, 22rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .languages {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .skills {
+    display: grid;
+    gap: 0.3rem;
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 60rem) {
+    .about:has(.about__photo) {
+      grid-template-columns: 22rem minmax(0, 1fr);
+    }
+  }
+</style>

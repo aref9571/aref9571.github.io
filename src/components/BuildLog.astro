@@ -1,0 +1,134 @@
+---
+import education from "../data/education.json";
+import certificates from "../data/certificates.json";
+---
+<section id="build-log" class="stop chapter" data-stop="build-log" aria-labelledby="build-log-title">
+  <span class="node" aria-hidden="true"></span>
+  <h2 id="build-log-title">Education</h2>
+  <p class="lead">Grades as they are on my transcripts, plus the courses I'd point an interviewer to.</p>
+  <div class="degrees">
+    {education.degrees.map((degree) => (
+      <article class="degree">
+        <h3>{degree.title}</h3>
+        <p>{degree.school}</p>
+        <p class="quiet">{degree.dates}</p>
+        <p class="degree__grade"><span class="check" aria-hidden="true"></span>{degree.grade}<span class="quiet">, {degree.gradeNote}</span></p>
+      </article>
+    ))}
+  </div>
+  <div class="columns">
+    <div>
+      <h3>Top courses</h3>
+      <ul class="rows">
+        {education.topCourses.map((course) => (
+          <li><span>{course.name}</span><span class="quiet">{course.grade}, {course.school}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3>Certificates</h3>
+      <ul class="rows">
+        {certificates.map((certificate) => (
+          <li><span>{certificate.name}</span><span class="quiet">{certificate.issuer}, {certificate.date}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="thesis">
+    <h3>Bachelor thesis</h3>
+    <p>{education.thesis.title}.</p>
+    <p class="quiet">{education.thesis.status}. Built on <a href={`/work/${education.thesis.project}/`}>Maks wallet</a>.</p>
+  </div>
+</section>
+<style>
+  .lead {
+    color: var(--graphite);
+  }
+
+  .degrees {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .degree {
+    display: grid;
+    gap: 0.3rem;
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+  }
+
+  .degree__grade {
+    margin-top: var(--space-1);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .degree__grade .quiet {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
+
+  .check {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.45em;
+    margin-right: 0.5em;
+    border-left: 3px solid var(--moss);
+    border-bottom: 3px solid var(--moss);
+    transform: translateY(-0.25em) rotate(-45deg);
+  }
+
+  .quiet {
+    color: var(--graphite);
+  }
+
+  .columns {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .columns > div {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rows li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rows .quiet {
+    font-size: var(--step--1);
+  }
+
+  .thesis {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 60rem) {
+    .degrees,
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
