@@ -6,6 +6,7 @@ stack: [Python 3.12, PyTorch, scikit-learn, ONNX Runtime, FastAPI, Docker]
 status: v0.1.0 complete
 tests: 400 tests passing, 37 skipped without PyTorch (run 28 Nov 2026); serving code at 100% coverage
 repo: https://github.com/aref9571/Waste-Sorting-Vision
+demo: /demos/waste-sorting-vision.mp4
 scene: waste
 steps:
   - "A photo is uploaded. Size, format and pixel count are checked before it is decoded."
