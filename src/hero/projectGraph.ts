@@ -76,6 +76,7 @@ export function startProjectGraph(container: HTMLElement): () => void {
   graph.add(new LineSegments(edgeGeometry, new LineBasicMaterial({ color: colours.edge, transparent: true, opacity: 0.55 })));
 
   const controls = new OrbitControls(camera, labels.domElement);
+  labels.domElement.style.touchAction = "pan-y";
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableDamping = true;

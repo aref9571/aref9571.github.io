@@ -45,3 +45,15 @@ describe("private data", () => {
     }
   });
 });
+
+describe("figures", () => {
+  it("repeats every figure from the facts box in the case study text", () => {
+    for (const project of readProjects()) {
+      const tests = /^tests:\s*(.+)$/m.exec(project.text)?.[1] ?? "";
+      const body = project.text.split(/^---$/m).slice(2).join("---");
+      for (const figure of (tests.match(/\d{3,}/g) ?? []).filter((value) => !/^20\d\d$/.test(value))) {
+        expect(body, `${project.slug} ${figure}`).toContain(figure);
+      }
+    }
+  });
+});

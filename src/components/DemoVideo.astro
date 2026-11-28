@@ -6,15 +6,19 @@ interface Props {
   captions?: string;
 }
 
+import { resolveDemo } from "../lib/demo";
+import { publicFileExists } from "../lib/publicFile";
+
 const { title, demo, poster, captions } = Astro.props;
+const resolved = resolveDemo({ demo, poster, captions }, publicFileExists);
 ---
 <section id="demo" class="demo" aria-labelledby="demo-title">
   <h2 id="demo-title">Demo</h2>
-  {demo ? (
-    <video controls preload="none" playsinline poster={poster} width="1280" height="720">
-      <source src={demo} type="video/mp4" />
-      {captions ? <track kind="captions" src={captions} srclang="en" label="English" default /> : null}
-      <a href={demo}>Download the {title} demo video</a>
+  {resolved.video ? (
+    <video controls preload="none" playsinline poster={resolved.poster} width="1280" height="720">
+      <source src={resolved.video} type="video/mp4" />
+      {resolved.captions ? <track kind="captions" src={resolved.captions} srclang="en" label="English" default /> : null}
+      <a href={resolved.video}>Download the {title} demo video</a>
     </video>
   ) : (
     <div class="demo__placeholder">

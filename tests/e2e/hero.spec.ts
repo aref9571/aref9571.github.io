@@ -57,3 +57,14 @@ test.describe("desktop with reduced motion", () => {
     expect(await threeWasLoaded(page, scripts)).toBe(false);
   });
 });
+
+test.describe("touch screen at desktop width", () => {
+  test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: "no-preference", hasTouch: true });
+
+  test("vertical swipes over the graph still scroll the page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
+    const touchAction = await page.locator("[data-hero-graph] .graph-labels").evaluate((element) => getComputedStyle(element).touchAction);
+    expect(touchAction).toBe("pan-y");
+  });
+});

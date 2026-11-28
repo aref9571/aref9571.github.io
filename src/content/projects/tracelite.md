@@ -33,7 +33,7 @@ The fingerprint itself is a SHA-256 over the exception type and normalised stack
 
 ## Testing
 
-About 230 backend test methods across unit, `@WebMvcTest`, repository and full integration tests on Testcontainers PostgreSQL, plus Vitest tests for the dashboard. CI runs four jobs: static checks, backend build and tests with the coverage gate, the frontend, and a Docker stack test that checks the image runs as a non-root user with no secrets inside. A benchmark on a 4-vCPU container measured 512 requests per second at concurrency 16 with a p95 of 61 ms.
+About 230 backend test methods, which run as 337 tests once parameterised cases expand, across unit, `@WebMvcTest`, repository and full integration tests on Testcontainers PostgreSQL, plus 74 Vitest tests for the dashboard. CI runs four jobs: static checks, backend build and tests with the coverage gate, the frontend, and a Docker stack test that checks the image runs as a non-root user with no secrets inside. A benchmark on a 4-vCPU container measured 512 requests per second at concurrency 16 with a p95 of 61 ms.
 
 ## Next
 

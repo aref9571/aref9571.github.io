@@ -54,6 +54,13 @@
       }
     });
 
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      new IntersectionObserver(([entry]) => {
+        root.dataset.overHero = String(entry?.isIntersecting ?? false);
+      }).observe(hero);
+    }
+
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (observed) => {
@@ -98,6 +105,12 @@
   .event-log[hidden],
   .event-log__panel[hidden] {
     display: none;
+  }
+
+  @media (max-width: 40rem) {
+    .event-log[data-over-hero="true"] .event-log__panel[hidden] + .event-log__toggle {
+      display: none;
+    }
   }
 
   .event-log__toggle {

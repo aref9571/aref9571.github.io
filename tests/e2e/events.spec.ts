@@ -26,3 +26,23 @@ test("opening a case study from the home page records project.opened", async ({ 
   await page.locator('[data-stop="tracelite"] a.case-link').dispatchEvent("pointerdown");
   await expect(page.locator("#event-log-panel")).toContainText("project.opened tracelite");
 });
+
+test.describe("short phone", () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+
+  test("the visit log button doesn't cover the hero text", async ({ page }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: /visit log/i });
+    const availability = page.locator(".hero__availability");
+    const covered = await page.evaluate(() => {
+      const button = document.querySelector(".event-log__toggle")?.getBoundingClientRect();
+      const text = document.querySelector(".hero__availability")?.getBoundingClientRect();
+      if (!button || !text || button.width === 0) return false;
+      return !(button.bottom <= text.top || button.top >= text.bottom || button.right <= text.left || button.left >= text.right);
+    });
+    await expect(availability).toBeVisible();
+    expect(covered).toBe(false);
+    await page.mouse.wheel(0, 900);
+    await expect(toggle).toBeVisible();
+  });
+});

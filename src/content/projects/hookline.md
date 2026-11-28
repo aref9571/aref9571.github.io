@@ -33,7 +33,7 @@ The second hard part was not becoming an SSRF tool. Target URLs must be HTTPS an
 
 ## Testing
 
-388 test functions: 169 unit tests and 219 integration tests on PostgreSQL 17 in Testcontainers, covering auth flows, idempotency under concurrency, worker leases and concurrent claims, retries and schema constraints. No test touches the network. CI runs ruff, mypy with untyped functions disallowed, the tests with a coverage gate, and an end-to-end smoke test against the Compose stack.
+388 test functions, which run as 568 tests once parameterised cases expand: 169 unit tests and 219 integration tests on PostgreSQL 17 in Testcontainers, covering auth flows, idempotency under concurrency, worker leases and concurrent claims, retries and schema constraints. No test touches the network, and line coverage is 100%. CI runs ruff, mypy with untyped functions disallowed, the tests with a coverage gate, and an end-to-end smoke test against the Compose stack.
 
 ## Next
 
