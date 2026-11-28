@@ -1,5 +1,13 @@
 <script>
-  if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    import("../scenes/index").then((scenes) => scenes.start());
-  }
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  let loaded = false;
+
+  const sync = () => {
+    if (!motion.matches && !loaded) return;
+    loaded = true;
+    import("../scenes/index").then((scenes) => (motion.matches ? scenes.start() : scenes.stop()));
+  };
+
+  sync();
+  motion.addEventListener("change", sync);
 </script>

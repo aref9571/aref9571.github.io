@@ -16,11 +16,9 @@ import { CSS2DObject, CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { graphEdges, graphNodes } from "./graphData";
 
-const colours = {
-  project: new Color("#2b55d9"),
-  tech: new Color("#18202b"),
-  edge: new Color("#4f5966"),
-};
+function tokenColour(name: string): Color {
+  return new Color(getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim());
+}
 
 function createLabel(id: string, text: string, isProject: boolean): HTMLElement {
   if (!isProject) {
@@ -44,28 +42,31 @@ export function startProjectGraph(container: HTMLElement): () => void {
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.domElement.setAttribute("aria-hidden", "true");
   container.appendChild(renderer.domElement);
 
   const labels = new CSS2DRenderer();
   labels.domElement.className = "graph-labels";
+  labels.domElement.setAttribute("role", "group");
+  labels.domElement.setAttribute("aria-label", "Projects in the graph");
   container.appendChild(labels.domElement);
 
   const graph = new Group();
   scene.add(graph);
 
-  const positions = new Map(graphNodes.map((node) => [node.id, node.position]));
+  const projectMaterial = new MeshBasicMaterial({ color: tokenColour("cobalt") });
+  const techMaterial = new MeshBasicMaterial({ color: tokenColour("ink") });
+  const edgeMaterial = new LineBasicMaterial({ color: tokenColour("graphite"), transparent: true, opacity: 0.55 });
   const projectGeometry = new SphereGeometry(0.17, 24, 16);
   const techGeometry = new SphereGeometry(0.1, 16, 12);
+  const positions = new Map(graphNodes.map((node) => [node.id, node.position]));
 
   for (const node of graphNodes) {
     const isProject = node.kind === "project";
-    const mesh = new Mesh(
-      isProject ? projectGeometry : techGeometry,
-      new MeshBasicMaterial({ color: isProject ? colours.project : colours.tech }),
-    );
+    const mesh = new Mesh(isProject ? projectGeometry : techGeometry, isProject ? projectMaterial : techMaterial);
     mesh.position.set(...node.position);
     const label = new CSS2DObject(createLabel(node.id, node.label, isProject));
-    label.position.set(0, isProject ? -0.38 : -0.3, 0);
+    label.position.set(0, isProject ? -0.42 : -0.3, 0);
     mesh.add(label);
     graph.add(mesh);
   }
@@ -73,10 +74,11 @@ export function startProjectGraph(container: HTMLElement): () => void {
   const edgePoints = graphEdges.flatMap(([from, to]) => [...(positions.get(from) ?? []), ...(positions.get(to) ?? [])]);
   const edgeGeometry = new BufferGeometry();
   edgeGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
-  graph.add(new LineSegments(edgeGeometry, new LineBasicMaterial({ color: colours.edge, transparent: true, opacity: 0.55 })));
+  graph.add(new LineSegments(edgeGeometry, edgeMaterial));
 
   const controls = new OrbitControls(camera, labels.domElement);
   labels.domElement.style.touchAction = "pan-y";
+  labels.domElement.style.overflow = "visible";
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableDamping = true;
@@ -87,6 +89,7 @@ export function startProjectGraph(container: HTMLElement): () => void {
 
   let dragging = false;
   let settleFrames = 0;
+  let needsRender = true;
   controls.addEventListener("start", () => {
     dragging = true;
   });
@@ -112,9 +115,10 @@ export function startProjectGraph(container: HTMLElement): () => void {
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
     labels.setSize(clientWidth, clientHeight);
+    needsRender = true;
   };
-  const observer = new ResizeObserver(resize);
-  observer.observe(container);
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(container);
   resize();
 
   let visible = true;
@@ -125,23 +129,26 @@ export function startProjectGraph(container: HTMLElement): () => void {
 
   renderer.setAnimationLoop(() => {
     if (!visible) return;
-    if (controls.autoRotate || dragging || settleFrames > 0) {
-      settleFrames = Math.max(0, settleFrames - 1);
-      controls.update();
-    }
+    const moving = controls.autoRotate || dragging || settleFrames > 0;
+    if (!moving && !needsRender) return;
+    settleFrames = Math.max(0, settleFrames - 1);
+    controls.update();
     renderer.render(scene, camera);
     labels.render(scene, camera);
+    needsRender = false;
   });
 
   return () => {
     renderer.setAnimationLoop(null);
-    observer.disconnect();
+    resizeObserver.disconnect();
     visibility.disconnect();
     container.removeEventListener("pointerenter", pause);
     container.removeEventListener("pointerleave", resume);
     container.removeEventListener("focusin", pause);
     container.removeEventListener("focusout", resume);
     controls.dispose();
+    [projectGeometry, techGeometry, edgeGeometry].forEach((geometry) => geometry.dispose());
+    [projectMaterial, techMaterial, edgeMaterial].forEach((material) => material.dispose());
     renderer.dispose();
     renderer.domElement.remove();
     labels.domElement.remove();

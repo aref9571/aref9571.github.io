@@ -53,10 +53,6 @@ Each case study has front matter (title, order, summary, stack, status, tests, r
 
 Until a project has a `demo`, its page shows a "Demo coming soon" box. Videos load only when someone presses play.
 
-### Adding a photo
-
-Save it as `public/photo.jpg` (portrait, 4:5, about 800 × 1000 px). The About section shows it automatically when the file exists.
-
 ## Tests and checks
 
 ```bash

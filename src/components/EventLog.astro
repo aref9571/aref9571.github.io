@@ -18,27 +18,25 @@
   const count = root?.querySelector<HTMLElement>("[data-event-count]");
 
   if (root && toggle && panel && list && count) {
-    const log = createEventLog();
     root.hidden = false;
 
     const time = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour12: false });
 
-    const render = () => {
+    const limit = 50;
+    const log = createEventLog(limit);
+
+    const addLatest = () => {
       const entries = log.entries();
+      const entry = entries.at(-1);
       count.textContent = String(entries.length);
-      list.replaceChildren(
-        ...entries
-          .slice()
-          .reverse()
-          .map((entry) => {
-            const item = document.createElement("li");
-            item.textContent = `${time(entry.at)}  ${entry.type}${entry.detail ? ` ${entry.detail}` : ""}`;
-            return item;
-          }),
-      );
+      if (!entry) return;
+      const item = document.createElement("li");
+      item.textContent = `${time(entry.at)}  ${entry.type}${entry.detail ? ` ${entry.detail}` : ""}`;
+      list.prepend(item);
+      while (list.children.length > limit) list.lastElementChild?.remove();
     };
 
-    log.subscribe(render);
+    log.subscribe(addLatest);
 
     const setOpen = (open: boolean) => {
       toggle.setAttribute("aria-expanded", String(open));
@@ -76,7 +74,7 @@
     );
     document.querySelectorAll<HTMLElement>("[data-stop]").forEach((stop) => observer.observe(stop));
 
-    document.addEventListener("pointerdown", (event) => {
+    document.addEventListener("click", (event) => {
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
       if (!link) return;
       const href = link.getAttribute("href") ?? "";
@@ -87,7 +85,6 @@
       else if (href.startsWith("https://github.com")) log.record("code.opened", href.replace("https://github.com/aref9571/", ""));
     });
 
-    render();
   }
 </script>
 <style>
@@ -124,7 +121,7 @@
     font-size: var(--step--1);
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgb(24 32 43 / 0.15);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 15%, transparent);
   }
 
   .event-log__toggle span {
@@ -149,7 +146,7 @@
     background: var(--ink);
     color: var(--surface);
     border-radius: var(--radius);
-    box-shadow: 0 10px 30px rgb(24 32 43 / 0.3);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 30%, transparent);
   }
 
   .event-log__title {

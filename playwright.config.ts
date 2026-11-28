@@ -8,7 +8,7 @@ export default defineConfig({
     channel: "chrome",
   },
   webServer: {
-    command: "npm run build && npm run preview",
+    command: process.env.CI ? "npm run preview" : "npm run build && npm run preview",
     url: "http://localhost:4321",
     reuseExistingServer: !process.env.CI,
     timeout: 180000,

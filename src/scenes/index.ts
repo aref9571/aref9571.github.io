@@ -6,19 +6,24 @@ import { mount as jobtrackr } from "./jobtrackr";
 import { mount as waste } from "./waste";
 import { mount as insights } from "./insights";
 import { mount as maks } from "./maks";
-import type { SceneFactory } from "./types";
+import type { Scene, SceneFactory } from "./types";
 
 const factories: Record<string, SceneFactory> = { tracelite, hookline, jobtrackr, waste, insights, maks };
+
+let running = false;
+const scenes: Scene[] = [];
+const triggers: ScrollTrigger[] = [];
 
 function mountScenes() {
   document.querySelectorAll<HTMLElement>("[data-scene-mount]").forEach((element) => {
     const factory = factories[element.dataset.scene ?? ""];
     if (!factory) return;
     const scene = factory(element);
+    scenes.push(scene);
     element.dataset.sceneState = "ready";
 
     if (element.closest(".route")) {
-      ScrollTrigger.create({
+      triggers.push(ScrollTrigger.create({
         trigger: element,
         start: "top 85%",
         end: "center 45%",
@@ -27,11 +32,11 @@ function mountScenes() {
         onUpdate: (self) => {
           element.dataset.sceneState = self.progress >= 1 ? "final" : self.progress > 0 ? "playing" : "ready";
         },
-      });
+      }));
       return;
     }
 
-    ScrollTrigger.create({
+    triggers.push(ScrollTrigger.create({
       trigger: element,
       start: "top 90%",
       once: true,
@@ -41,7 +46,7 @@ function mountScenes() {
           element.dataset.sceneState = "final";
         });
       },
-    });
+    }));
   });
 }
 
@@ -61,16 +66,35 @@ function startRequestLine() {
     setY(gsap.utils.clamp(0, maxY, target));
   };
 
-  ScrollTrigger.create({ trigger: route, start: "top bottom", end: "bottom top", onUpdate: update, onRefresh: update });
+  triggers.push(ScrollTrigger.create({ trigger: route, start: "top bottom", end: "bottom top", onUpdate: update, onRefresh: update }));
   update();
 
   route.querySelectorAll<HTMLElement>(".node").forEach((node) => {
-    ScrollTrigger.create({ trigger: node, start: "top 50%", toggleClass: { targets: node, className: "node--passed" } });
+    triggers.push(ScrollTrigger.create({ trigger: node, start: "top 50%", toggleClass: { targets: node, className: "node--passed" } }));
   });
 }
 
 export function start() {
+  if (running) return;
+  running = true;
   gsap.registerPlugin(ScrollTrigger);
   mountScenes();
   startRequestLine();
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+
+export function stop() {
+  if (!running) return;
+  running = false;
+  triggers.splice(0).forEach((trigger) => trigger.kill());
+  scenes.splice(0).forEach((scene) => scene.destroy());
+  document.querySelectorAll<HTMLElement>("[data-scene-mount]").forEach((element) => {
+    element.dataset.sceneState = "final";
+  });
+  document.querySelectorAll(".node--passed").forEach((node) => node.classList.remove("node--passed"));
+  const dot = document.querySelector<HTMLElement>("[data-request-dot]");
+  if (dot) {
+    dot.hidden = true;
+    dot.style.removeProperty("transform");
+  }
 }

@@ -35,4 +35,4 @@ A model that scores well on its own test set can still fail on real photos. On T
 
 ## Next
 
-A git tag for v0.1.0, and a hosted demo.
+Publishing v0.1.0 as a tagged GitHub release, and a hosted demo.

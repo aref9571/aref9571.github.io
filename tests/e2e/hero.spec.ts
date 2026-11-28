@@ -20,7 +20,8 @@ test.describe("desktop with motion", () => {
     await page.goto("/");
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await expect(page.locator("[data-hero-graph] a.graph-label")).toHaveCount(6);
-    await expect(page.locator("[data-hero-graph] img")).toBeHidden();
+    const still = await page.locator("[data-hero-graph] img").boundingBox();
+    expect(still?.width ?? 0).toBeLessThanOrEqual(1);
   });
 
   test("clicking a project in the graph scrolls to that project", async ({ page }) => {

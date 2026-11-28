@@ -7,16 +7,37 @@ import { graphDescription } from "../hero/graphData";
 </figure>
 <script>
   const container = document.querySelector<HTMLElement>("[data-hero-graph]");
-  const query = "(min-width: 60rem) and (prefers-reduced-motion: no-preference)";
+  const query = window.matchMedia("(min-width: 60rem) and (prefers-reduced-motion: no-preference)");
+  let stop: (() => void) | undefined;
+  let starting = false;
 
-  if (container && window.matchMedia(query).matches) {
-    const start = () =>
-      import("../hero/projectGraph").then(({ startProjectGraph }) => {
-        startProjectGraph(container);
+  const start = () => {
+    if (!container || stop || starting) return;
+    starting = true;
+    import("../hero/projectGraph")
+      .then(({ startProjectGraph }) => {
+        starting = false;
+        if (!query.matches) return;
+        stop = startProjectGraph(container);
         container.classList.add("is-live");
+      })
+      .catch(() => {
+        starting = false;
       });
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+  };
+
+  const end = () => {
+    stop?.();
+    stop = undefined;
+    container?.classList.remove("is-live");
+  };
+
+  const sync = () => (query.matches ? start() : end());
+
+  if (container) {
+    query.addEventListener("change", sync);
+    if (document.readyState === "complete") sync();
+    else window.addEventListener("load", sync, { once: true });
   }
 </script>
 <style>
@@ -44,7 +65,11 @@ import { graphDescription } from "../hero/graphData";
   }
 
   .hero-graph.is-live img {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .hero-graph.is-live figcaption {
@@ -70,8 +95,8 @@ import { graphDescription } from "../hero/graphData";
   .hero-graph :global(.graph-label) {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0 0.6rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
     border-radius: 999px;
     background: var(--surface);
     border: 1px solid var(--rule);
