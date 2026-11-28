@@ -18,6 +18,8 @@
   const count = root?.querySelector<HTMLElement>("[data-event-count]");
 
   if (root && toggle && panel && list && count) {
+    const hero = document.querySelector(".hero");
+    if (hero) root.dataset.overHero = "true";
     root.hidden = false;
 
     const time = (at: number) => new Date(at).toLocaleTimeString("en-GB", { hour12: false });
@@ -52,7 +54,6 @@
       }
     });
 
-    const hero = document.querySelector(".hero");
     if (hero) {
       new IntersectionObserver(([entry]) => {
         root.dataset.overHero = String(entry?.isIntersecting ?? false);
