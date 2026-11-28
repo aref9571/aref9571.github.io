@@ -7,6 +7,7 @@ status: v0.1.0 released
 tests: 337 backend and 74 frontend tests passing at the last full run; the build fails under 90% line coverage
 repo: https://github.com/aref9571/tracelite
 demo: /demos/tracelite.mp4
+poster: /demos/tracelite.jpg
 scene: tracelite
 steps:
   - "An app sends an error event with its API key to POST /api/v1/events."

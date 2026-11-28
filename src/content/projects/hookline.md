@@ -7,6 +7,7 @@ status: v1.0.0 released
 tests: 568 tests passing with 100% line coverage at the last full run
 repo: https://github.com/aref9571/HookLine
 demo: /demos/hookline.mp4
+poster: /demos/hookline.jpg
 scene: hookline
 steps:
   - "A producer posts an event with an API key and an Idempotency-Key."
