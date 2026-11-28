@@ -118,6 +118,7 @@ test.describe("data center hero", () => {
 
   test("hovering a rack pulls it out and clicking it opens the project", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     const label = page.locator("[data-hero-graph] a.graph-label", { hasText: "HookLine" });
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await page.locator("[data-hero-graph]").hover({ position: { x: 8, y: 8 } });

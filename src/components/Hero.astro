@@ -3,9 +3,8 @@ import profile from "../data/profile.json";
 ---
 <div class="hero-layout">
   <section class="hero" aria-labelledby="hero-title" data-stop="hero">
-    <p class="hero__eyebrow">Junior backend developer · Java / Spring Boot · Python</p>
     <h1 id="hero-title">{profile.name}</h1>
-    <p class="hero__role">I build reliable APIs and backend services.</p>
+    <p class="hero__role">I build reliable APIs and backend services in Java, Spring Boot and Python.</p>
     <p class="hero__intro">My work focuses on data integrity, secure request handling, and services that recover cleanly from failure.</p>
     <p class="hero__meta">{profile.location}. {profile.graduation}.</p>
     <div class="hero__actions">
@@ -26,7 +25,7 @@ import profile from "../data/profile.json";
         <span>Java · Spring Boot</span>
       </div>
       <p>Error monitoring that groups repeated exceptions safely, even when events arrive at the same time.</p>
-      <a class="hero__project-link" href="/work/tracelite/">Explore the case study <span aria-hidden="true">→</span></a>
+      <a class="hero__project-link" href="/work/tracelite/">Read the TraceLite case study</a>
     </article>
     <article class="hero__project">
       <div class="hero__project-heading">
@@ -34,7 +33,7 @@ import profile from "../data/profile.json";
         <span>Python · FastAPI</span>
       </div>
       <p>Webhook delivery with signed requests, retries, and database-backed worker coordination.</p>
-      <a class="hero__project-link" href="/work/hookline/">Explore the case study <span aria-hidden="true">→</span></a>
+      <a class="hero__project-link" href="/work/hookline/">Read the HookLine case study</a>
     </article>
   </section>
 </div>
@@ -57,14 +56,6 @@ import profile from "../data/profile.json";
     font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 0.98;
-  }
-
-  .hero__eyebrow {
-    color: var(--cobalt);
-    font-size: var(--step--1);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .hero__role {

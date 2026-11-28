@@ -8,6 +8,38 @@ tests: 400 tests passing, 37 skipped without PyTorch (run 28 Nov 2026); serving 
 repo: https://github.com/aref9571/Waste-Sorting-Vision
 demo: /demos/waste-sorting-vision.mp4
 poster: /demos/waste-sorting-vision.jpg
+captions: /demos/waste-sorting-vision.vtt
+videoText:
+  - at: "0:00"
+    text: "Which bin does it go in? Example photos of metal, plastic, cardboard and glass with the model's confidence."
+  - at: "0:08"
+    text: "Waste Sorting Vision: photograph a household item and get its recycling category, one of cardboard, glass, metal and cans, paper, plastic or other waste. Recyclables in the wrong bin contaminate collections."
+  - at: "0:16"
+    text: "Live demo: choosing a photo on the upload page and pressing Classify."
+  - at: "0:24"
+    text: "Classifying a photo through the API with POST /api/v1/classify."
+  - at: "0:32"
+    text: "How it works: TrashNet, a fixed 70/15/15 split, MobileNetV3-Small, then an ONNX export checked against PyTorch. The models folder is the contract between training and serving."
+  - at: "0:40"
+    text: "Transfer learning: ImageNet weights plus a new last layer for six classes."
+  - at: "0:48"
+    text: "The training loop: class weights handle imbalance, and label smoothing curbs overconfidence."
+  - at: "0:56"
+    text: "ONNX export with a safety check: the same images go through PyTorch and ONNX Runtime and must agree."
+  - at: "1:04"
+    text: "Inference without PyTorch: only Pillow, NumPy and ONNX Runtime turn a photo into probabilities."
+  - at: "1:12"
+    text: "Choosing when to say \"unsure\": the lowest threshold with 95% accuracy on validation is 0.4131."
+  - at: "1:20"
+    text: "Uploads are untrusted: content type and size are checked before anything is decoded."
+  - at: "1:28"
+    text: "TrashNet test accuracy: classical baseline 0.730, CNN version 1 0.868, CNN version 2 (final) 0.892."
+  - at: "1:36"
+    text: "0.892 accuracy on the TrashNet test split, with the confusion matrix."
+  - at: "1:44"
+    text: "Tested, packaged, measured: 575 tests with 100% coverage on the full install, and the Docker image of about 320 MB contains no PyTorch."
+  - at: "1:52"
+    text: "Run it with docker compose up --build. Code and model under the MIT licence. Photos: TrashNet by Gary Thung and Mindy Yang (MIT). Music: Sascha Ende, ende.app (CC BY 4.0)."
 scene: waste
 steps:
   - "A photo is uploaded. Size, format and pixel count are checked before it is decoded."

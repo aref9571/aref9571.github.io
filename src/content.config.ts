@@ -18,6 +18,7 @@ const projects = defineCollection({
     demo: z.string().optional(),
     poster: z.string().optional(),
     captions: z.string().optional(),
+    videoText: z.array(z.object({ at: z.string().regex(/^\d+:\d{2}$/), text: z.string() })).optional(),
   }),
 });
 

@@ -18,6 +18,7 @@ test.describe("desktop with motion", () => {
 
   test("renders the interactive graph with a link for every project", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await expect(page.locator("[data-hero-graph] a.graph-label")).toHaveCount(6);
     const still = await page.locator("[data-hero-graph] img").boundingBox();
@@ -26,6 +27,7 @@ test.describe("desktop with motion", () => {
 
   test("clicking a project in the graph opens its case study", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await page.locator("[data-hero-graph]").hover({ position: { x: 8, y: 8 } });
     await page.locator("[data-hero-graph] a.graph-label", { hasText: "HookLine" }).click();
@@ -64,6 +66,7 @@ test.describe("touch screen at desktop width", () => {
 
   test("vertical swipes over the graph still scroll the page", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     const touchAction = await page.locator("[data-hero-graph] .graph-labels").evaluate((element) => getComputedStyle(element).touchAction);
     expect(touchAction).toBe("pan-y");

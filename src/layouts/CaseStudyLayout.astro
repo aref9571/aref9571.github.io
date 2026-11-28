@@ -32,7 +32,7 @@ const { data } = project;
       <SceneArt scene={data.scene} />
     </header>
     <article class="case__body">
-      <DemoVideo title={data.title} demo={data.demo} poster={data.poster} captions={data.captions} />
+      <DemoVideo title={data.title} demo={data.demo} poster={data.poster} captions={data.captions} videoText={data.videoText} />
       <slot />
     </article>
     <nav class="case__next" aria-label="Next project">

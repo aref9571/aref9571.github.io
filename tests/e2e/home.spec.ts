@@ -51,7 +51,7 @@ test.describe("without JavaScript", () => {
     for (const path of pages) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
-      await expect(page.locator("header nav a")).toHaveCount(5);
+      await expect(page.locator("header nav a")).toHaveCount(6);
     }
   });
 });

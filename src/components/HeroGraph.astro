@@ -35,9 +35,16 @@ import { heroDescription } from "../hero/rackData";
   const sync = () => (query.matches ? start() : end());
 
   if (container) {
-    query.addEventListener("change", sync);
-    if (document.readyState === "complete") sync();
-    else window.addEventListener("load", sync, { once: true });
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watch.disconnect();
+        query.addEventListener("change", sync);
+        sync();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    watch.observe(container);
   }
 </script>
 <style>

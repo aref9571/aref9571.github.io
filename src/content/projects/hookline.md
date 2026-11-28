@@ -8,6 +8,38 @@ tests: 568 tests passing with 100% line coverage at the last full run
 repo: https://github.com/aref9571/HookLine
 demo: /demos/hookline.mp4
 poster: /demos/hookline.jpg
+captions: /demos/hookline.vtt
+videoText:
+  - at: "0:00"
+    text: "Webhooks are HTTP requests, and doing them well is harder than it looks: receivers go down (503), requests time out, and two workers can send the same event."
+  - at: "0:08"
+    text: "HookLine: a webhook delivery service with signed payloads, retries, dead letters, manual replay and full delivery history."
+  - at: "0:16"
+    text: "Architecture: one package, two processes, one database. The API never sends webhooks, and the worker never accepts HTTP requests."
+  - at: "0:24"
+    text: "One command, docker compose up, starts the whole stack. Migrations run once, then the API and the worker start."
+  - at: "0:32"
+    text: "A producer sends one event and gets 201 Created. HookLine creates one pending delivery for every endpoint that wants this event type."
+  - at: "0:40"
+    text: "The event and its deliveries commit in one transaction: both exist, or neither does."
+  - at: "0:48"
+    text: "Retrying with the same Idempotency-Key returns the same event instead of creating a new one."
+  - at: "0:56"
+    text: "Workers claim due deliveries with SELECT ... FOR UPDATE SKIP LOCKED, so two workers never send the same delivery."
+  - at: "1:04"
+    text: "Every delivery is signed with HMAC-SHA256 over the timestamp and the raw body."
+  - at: "1:12"
+    text: "Retries use exponential backoff with jitter. A random factor from 0.5 to 1.0 stops failed deliveries from all returning at once."
+  - at: "1:20"
+    text: "Billing is offline: eight attempts fail and the delivery goes dead after 18 minutes. A manual retry starts a fresh run, and a second retry is refused."
+  - at: "1:28"
+    text: "Subscriber URLs cannot reach the internal network: private, loopback, link-local and reserved addresses are blocked."
+  - at: "1:36"
+    text: "Accounts, limits and statistics: 15-minute JWT sessions with rotating refresh tokens, roles, API keys stored as SHA-256 hashes, a rate limit per API key and a stats endpoint. Every error is an RFC 9457 problem details body."
+  - at: "1:44"
+    text: "Tested against a real PostgreSQL: 568 tests passed with 100% line and branch coverage, using Testcontainers and concurrency tests built on threading.Barrier. CI enforces an 85% floor and runs a Docker Compose smoke test."
+  - at: "1:52"
+    text: "What it doesn't do yet."
 scene: hookline
 steps:
   - "A producer posts an event with an API key and an Idempotency-Key."

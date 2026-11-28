@@ -11,6 +11,7 @@ test.describe("live 3D graph", () => {
 
   test("keeps its text alternative and hides the canvas from screen readers", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toHaveAttribute("aria-hidden", "true");
     await expect(page.locator("[data-hero-graph] .graph-labels")).toHaveAttribute("role", "group");
     await expect(page.getByRole("img", { name: /A small data center/ })).toBeAttached();
@@ -18,6 +19,7 @@ test.describe("live 3D graph", () => {
 
   test("labels are at least 44px tall and are not clipped", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     const heights = await page.locator("[data-hero-graph] a.graph-label").evaluateAll((links) => links.map((link) => link.getBoundingClientRect().height));
     expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
@@ -26,12 +28,14 @@ test.describe("live 3D graph", () => {
 
   test("passes the accessibility scan while live", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     expect(await seriousViolations(page)).toEqual([]);
   });
 
   test("stops and falls back to the still image when the window gets narrow", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await page.setViewportSize({ width: 800, height: 800 });
     await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);
@@ -53,6 +57,7 @@ test.describe("switching to reduced motion mid-visit", () => {
 
   test("stops the 3D graph", async ({ page }) => {
     await page.goto("/");
+    await page.locator("[data-hero-graph]").scrollIntoViewIfNeeded();
     await expect(page.locator("[data-hero-graph] canvas")).toBeVisible();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator("[data-hero-graph] canvas")).toHaveCount(0);

@@ -4,22 +4,43 @@ interface Props {
   demo?: string;
   poster?: string;
   captions?: string;
+  videoText?: Array<{ at: string; text: string }>;
 }
 
 import { resolveDemo } from "../lib/demo";
 import { publicFileExists } from "../lib/publicFile";
 
-const { title, demo, poster, captions } = Astro.props;
+const { title, demo, poster, captions, videoText = [] } = Astro.props;
+const seconds = (at: string) => {
+  const [minutes = 0, rest = 0] = at.split(":").map(Number);
+  return minutes * 60 + rest;
+};
 const resolved = resolveDemo({ demo, poster, captions }, publicFileExists);
 ---
 <section id="demo" class="demo" aria-labelledby="demo-title">
   <h2 id="demo-title">Demo</h2>
   {resolved.video ? (
+    <>
     <video controls preload="none" playsinline poster={resolved.poster} width="1280" height="720">
       <source src={resolved.video} type="video/mp4" />
       {resolved.captions ? <track kind="captions" src={resolved.captions} srclang="en" label="English" default /> : null}
       <a href={resolved.video}>Download the {title} demo video</a>
     </video>
+    {videoText.length > 0 ? (
+      <details class="video-text">
+        <summary>Text version of the video</summary>
+        <p class="video-text__note">The video has background music and no narration. This is what it shows on screen.</p>
+        <ol>
+          {videoText.map((item) => (
+            <li>
+              <button type="button" data-seek={seconds(item.at)} aria-label={`Play from ${item.at}`}>{item.at}</button>
+              <span>{item.text}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ) : null}
+    </>
   ) : (
     <div class="demo__placeholder">
       <p><strong>Demo coming soon.</strong> A one-minute walkthrough of {title} will go here.</p>
@@ -27,6 +48,19 @@ const resolved = resolveDemo({ demo, poster, captions }, publicFileExists);
     </div>
   )}
 </section>
+<script>
+  document.querySelectorAll<HTMLElement>("#demo").forEach((demo) => {
+    const video = demo.querySelector("video");
+    demo.querySelectorAll<HTMLButtonElement>("[data-seek]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!video) return;
+        video.currentTime = Number(button.dataset.seek);
+        video.scrollIntoView({ block: "nearest" });
+        video.play().catch(() => undefined);
+      });
+    });
+  });
+</script>
 <style>
   .demo {
     display: grid;
@@ -40,6 +74,58 @@ const resolved = resolveDemo({ demo, poster, captions }, publicFileExists);
     aspect-ratio: 16 / 9;
     background: var(--ink);
     border-radius: var(--radius);
+  }
+
+  .video-text summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--cobalt);
+    cursor: pointer;
+  }
+
+  .video-text__note {
+    margin-block: var(--space-1) var(--space-2);
+    color: var(--graphite);
+    font-size: var(--step--1);
+  }
+
+  .video-text ol {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .video-text li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-1);
+    align-items: start;
+    font-size: var(--step--1);
+  }
+
+  .video-text button {
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--cobalt);
+    font: inherit;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .video-text button:hover {
+    border-color: var(--cobalt);
+  }
+
+  .video-text span {
+    padding-top: 0.6rem;
   }
 
   .demo__placeholder {
