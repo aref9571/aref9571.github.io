@@ -1,20 +1,25 @@
 [
   {
-    "role": "IT and Software Trainee",
+    "role": "IT & Software Trainee",
     "org": "Istanbul Arel University, Türkiye (Erasmus+ traineeship)",
     "dates": "Jul 2026 to Aug 2026",
     "points": [
-      "Developed and maintained applications using Java, FastAPI and PostgreSQL; tested changes, debugged issues and fixed defects.",
-      "Gained hands-on experience with AWS, JWT authentication and role-based access control."
+      "Tested new operating-system features in a dedicated test environment, identifying what worked and what failed before the office moved to it.",
+      "Reported results at regular team meetings, keeping the team informed of testing progress.",
+      "Helped maintain documentation and version-control records (Git, GitHub), so changes and findings stayed traceable.",
+      "Followed the university's data-protection and confidentiality rules, learning to work within formal IT procedures."
     ]
   },
   {
-    "role": "Backend Developer (part-time)",
+    "role": "Part-time Backend Team Member",
     "org": "Sama Tajhiz Vira, Tehran",
     "dates": "Feb 2023 to May 2024",
     "points": [
-      "Contributed to REST API development with FastAPI and PostgreSQL as part of a backend team.",
-      "Supported Docker-based deployments on AWS and used Git and CI/CD workflows in the shared codebase."
+      "Shadowed a small backend team to learn how a production API is built and shipped.",
+      "Followed REST API development with Python and FastAPI, learning how endpoints are designed and structured.",
+      "Studied how the services used PostgreSQL, building a practical view of how an API stores and retrieves data.",
+      "Observed Docker-based deployments to AWS, learning how a service is packaged and released.",
+      "Followed the team's Git and CI/CD workflow, learning how a code change moves from commit to deployment."
     ]
   }
 ]

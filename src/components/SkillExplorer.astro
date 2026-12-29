@@ -61,7 +61,7 @@ const groups = profile.skills.map((group) => ({
     heading.className = "skills-explorer__heading";
     heading.textContent =
       projects.length === 0
-        ? `${button.dataset.skill}: used in coursework, my traineeship and the tests behind my projects.`
+        ? `${button.dataset.skill}: used in coursework and the work behind my projects.`
         : `${button.dataset.skill} in ${projects.length} ${projects.length === 1 ? "project" : "projects"}:`;
     const list = document.createElement("ul");
     projects.forEach((project) => {

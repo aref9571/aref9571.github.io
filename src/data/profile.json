@@ -86,8 +86,8 @@
       "place": "Tehran",
       "country": "Iran",
       "dates": "Feb 2023 to May 2024",
-      "title": "Backend developer, part-time",
-      "text": "My first backend job, at Sama Tajhiz Vira. I helped build REST APIs with FastAPI and PostgreSQL in a small team and saw how Docker deployments on AWS work in practice.",
+      "title": "Backend team member, part-time",
+      "text": "I shadowed a small backend team at Sama Tajhiz Vira: followed how they built REST APIs with FastAPI and PostgreSQL, and watched their Docker deployments to AWS.",
       "lat": 35.7,
       "lon": 51.4
     },
@@ -116,8 +116,8 @@
       "place": "Istanbul",
       "country": "Türkiye",
       "dates": "Jul 2026 to Aug 2026",
-      "title": "Erasmus+ software traineeship",
-      "text": "A summer at Istanbul Arel University building and testing applications with Java, FastAPI and PostgreSQL, plus my first real work with JWT, role-based access and AWS.",
+      "title": "Erasmus+ IT traineeship",
+      "text": "A summer in the IT Office at Istanbul Arel University, testing new operating-system features before the office moved to them and helping keep documentation and version-control records.",
       "lat": 41.0,
       "lon": 29.0
     }
